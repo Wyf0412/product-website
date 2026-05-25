@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品展示 | 专业服务解决方案</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #a5b4fc;
+            --secondary: #ec4899;
+            --secondary-light: #f9a8d4;
+            --accent: #06b6d4;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --gray: #64748b;
+            --gray-light: #94a3b8;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border-radius: 16px;
+            --border-radius-sm: 10px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+            --shadow-lg: 0 20px 40px -8px rgba(0,0,0,0.12);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.18);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --light: #0f172a;
+            --dark: #f1f5f9;
+            --dark-2: #e2e8f0;
+            --gray: #94a3b8;
+            --gray-light: #64748b;
+            --light-gray: #334155;
+            background-color: #020617;
+            color: #e2e8f0;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+        }
+        /* Text selection */
+        ::selection {
+            background: rgba(99,102,241,0.3);
+            color: var(--dark);
+        }
+        body.dark-mode ::selection {
+            background: rgba(165,180,252,0.3);
+            color: var(--light);
+        }
+        body.dark-mode header { background-color: rgba(15, 23, 42, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        body.dark-mode .feature-card,
+        body.dark-mode .pricing-card,
+        body.dark-mode .contact-form,
+        body.dark-mode .case-card,
+        body.dark-mode .faq-item { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+        body.dark-mode .feature-card p,
+        body.dark-mode .faq-answer { color: #94a3b8; }
+        body.dark-mode .pricing-features li { border-color: #334155; }
+        body.dark-mode .form-control { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+        body.dark-mode .form-control::placeholder { color: #64748b; }
+        body.dark-mode .section-title p { color: #94a3b8; }
+        body.dark-mode .hero { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+        body.dark-mode .hero h1 { background: linear-gradient(135deg, #a5b4fc, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        body.dark-mode .hero p { color: #94a3b8; }
+        body.dark-mode .stats-section { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); }
+        body.dark-mode .partner-logo { background: #1e293b; border-color: #334155; filter: brightness(1.2); }
+        body.dark-mode footer { background-color: #020617; }
+        body.dark-mode .nav-links a { color: #e2e8f0; }
+        body.dark-mode .logo { color: #a5b4fc; }
+        body.dark-mode .faq-question { color: #e2e8f0; }
+        body.dark-mode .cookie-banner { background: #1e293b; border-top: 1px solid #334155; }
+        body.dark-mode .testimonial-text { color: #cbd5e1; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Header / Navbar ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            transition: var(--transition);
+        }
+        header.scrolled { box-shadow: var(--shadow); background-color: rgba(255,255,255,0.95); }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            transition: padding 0.3s ease;
+        }
+        header.scrolled .navbar { padding: 12px 0; }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links { display: flex; gap: 36px; align-items: center; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .search-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 6px;
+            border-radius: 8px;
+        }
+        .search-btn:hover { color: var(--primary); background: rgba(99,102,241,0.08); }
+
+        /* Dark mode toggle button */
+        .dark-toggle {
+            background: none;
+            border: 2px solid var(--light-gray);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--dark);
+        }
+        .dark-toggle:hover { border-color: var(--primary); color: var(--primary); transform: rotate(15deg); }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .mobile-menu-btn:hover { color: var(--primary); }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            padding: 120px 0 140px;
+            background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 30%, #ecfeff 60%, #f0f9ff 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(99,102,241,0.06) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(236,72,153,0.06) 0%, transparent 50%);
+            animation: floatBg 20s ease-in-out infinite;
+        }
+        .hero-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            fill: var(--light);
+            z-index: 1;
+        }
+        body.dark-mode .hero-wave { fill: #020617; }
+        .floating-shapes {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+        .shape-1 { top: 20%; left: 10%; width: 60px; height: 60px; animation-delay: 0s; }
+        .shape-2 { top: 40%; right: 15%; width: 80px; height: 80px; animation-delay: -5s; }
+        .shape-3 { bottom: 30%; left: 20%; width: 50px; height: 50px; animation-delay: -10s; }
+        .shape-4 { bottom: 20%; right: 10%; width: 70px; height: 70px; animation-delay: -15s; }
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(90deg); }
+            50% { transform: translate(-10px, 10px) rotate(180deg); }
+            75% { transform: translate(-15px, -15px) rotate(270deg); }
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 50% 0%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 100%; }
+        }
+        @keyframes floatBg {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(20px, -20px) rotate(1deg); }
+            66% { transform: translate(-10px, 10px) rotate(-1deg); }
+        }
+        .hero .container { position: relative; z-index: 1; }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(99,102,241,0.1);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            border: 1px solid rgba(99,102,241,0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin-bottom: 24px;
+            line-height: 1.15;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .cta-button:hover::after { transform: translateX(100%); }
+        .cta-button:hover {
+            box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+            transform: translateY(-3px);
+        }
+        .cta-button-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+        .cta-button-outline:hover { background: var(--primary); color: white; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Stats Section ===== */
+        .stats-section {
+            padding: 70px 0;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .stat-item {
+            padding: 20px;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #a5b4fc, #f9a8d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+        }
+        .stat-icon {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ===== Section Common ===== */
+        .section { padding: 100px 0; }
+        .section-alt { background-color: rgba(99,102,241,0.02); }
+        body.dark-mode .section-alt { background-color: rgba(255,255,255,0.02); }
+
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .badge {
+            display: inline-block;
+            background: rgba(99,102,241,0.1);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .section-title h2 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
+        .section-title p { color: var(--gray); max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+        /* ===== Features ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: white;
+            padding: 36px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-slow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+            cursor: default;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            transform-origin: left;
+        }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+            border-color: rgba(99,102,241,0.1);
+        }
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(236,72,153,0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+            transition: var(--transition);
+        }
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: scale(1.1);
+        }
+        .feature-card h3 { font-size: 1.35rem; margin-bottom: 12px; font-weight: 700; }
+        .feature-card p { color: var(--gray); font-size: 0.95rem; line-height: 1.7; }
+
+        /* ===== Customer Cases Carousel ===== */
+        .cases-wrapper {
+            position: relative;
+            overflow: hidden;
+            padding: 10px 0;
+        }
+        .cases-track {
+            display: flex;
+            gap: 24px;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .case-card {
+            min-width: 370px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.04);
+            flex-shrink: 0;
+        }
+        .case-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+        .case-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .case-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .case-name { font-weight: 700; font-size: 1rem; }
+        .case-role { color: var(--gray); font-size: 0.85rem; }
+        .case-stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 12px; }
+        .case-content { color: var(--gray); font-size: 0.95rem; line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+        .case-metric { display: inline-block; background: rgba(16,185,129,0.1); color: var(--success); padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; }
+        .cases-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 36px;
+        }
+        .cases-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--light-gray);
+            background: white;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--dark);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cases-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(99,102,241,0.05); }
+        .cases-dots { display: flex; gap: 8px; align-items: center; }
+        .cases-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: var(--light-gray); border: none; cursor: pointer;
+            transition: var(--transition);
+        }
+        .cases-dot.active { background: var(--primary); width: 28px; border-radius: 10px; }
+
+        /* ===== Partner Logo Wall ===== */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+        .partner-logo {
+            aspect-ratio: 3/1;
+            background: white;
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            filter: grayscale(100%);
+            opacity: 0.7;
+            cursor: default;
+        }
+        .partner-logo:hover { filter: grayscale(0%); opacity: 1; box-shadow: var(--shadow); transform: translateY(-4px); }
+        .partner-logo .logo-text { font-weight: 700; font-size: 1.1rem; color: var(--dark); text-align: center; }
+        .partner-logo .logo-sub { font-size: 0.75rem; color: var(--gray); display: block; }
+
+        /* ===== FAQ Accordion ===== */
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            margin-bottom: 16px;
+            border-radius: var(--border-radius-sm);
+            background: white;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .faq-item.active { border-color: rgba(99,102,241,0.2); box-shadow: var(--shadow); }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 22px 24px;
+            text-align: left;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition-fast);
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+            color: var(--gray);
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+        .faq-item.active .faq-icon { transform: rotate(45deg); color: var(--primary); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+        }
+        .faq-item.active .faq-answer { max-height: 300px; }
+        .faq-answer-inner {
+            padding: 0 24px 22px;
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* ===== Pricing ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 44px 32px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition-slow);
+            position: relative;
+            border: 1px solid transparent;
+        }
+        .pricing-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); border-color: rgba(99,102,241,0.15); }
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.04);
+            z-index: 2;
+        }
+        .pricing-card.popular:hover { transform: scale(1.04) translateY(-8px); }
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 6px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+        }
+        .pricing-card h3 { font-size: 1.6rem; margin-bottom: 8px; font-weight: 700; }
+        .pricing-desc { color: var(--gray); font-size: 0.9rem; margin-bottom: 24px; }
+        .price { font-size: 3.2rem; font-weight: 900; color: var(--dark); margin-bottom: 6px; }
+        .price span { font-size: 1rem; color: var(--gray); font-weight: 500; }
+        .price-period { color: var(--gray); font-size: 0.85rem; margin-bottom: 28px; }
+        .pricing-features { list-style: none; margin-bottom: 32px; text-align: left; }
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pricing-features li:last-child { border-bottom: none; }
+        .pricing-features li i { color: var(--success); font-size: 0.85rem; width: 18px; text-align: center; }
+        .pricing-card .cta-button { width: 100%; justify-content: center; }
+
+        /* ===== Contact Form ===== */
+        .contact-form {
+            max-width: 640px;
+            margin: 0 auto;
+            background: white;
+            padding: 48px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .form-group { margin-bottom: 24px; position: relative; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            background: var(--light);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.1);
+            background: white;
+        }
+        .form-control.error {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 4px rgba(239,68,68,0.1);
+            animation: shake 0.5s ease;
+        }
+        .form-control.success { border-color: var(--success); box-shadow: 0 0 0 4px rgba(16,185,129,0.1); }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .error-message {
+            color: var(--danger);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            display: none;
+            animation: fadeInUp 0.3s ease;
+        }
+        .error-message.show { display: block; }
+        textarea.form-control { min-height: 140px; resize: vertical; }
+        .form-submit-status {
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+        .form-submit-status.success { display: block; background: rgba(16,185,129,0.1); color: var(--success); }
+        .form-submit-status.error { display: block; background: rgba(239,68,68,0.1); color: var(--danger); }
+
+        /* ===== Footer ===== */
+        footer {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 70px 0 30px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        .footer-logo { font-size: 28px; font-weight: 800; color: white; margin-bottom: 18px; display: block; text-decoration: none; }
+        .footer-desc { color: #94a3b8; font-size: 0.95rem; max-width: 320px; }
+        .social-links { display: flex; gap: 12px; margin-top: 24px; }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background-color: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        .social-links a:hover { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; transform: translateY(-3px); }
+        .footer-links h4 { font-size: 1.1rem; margin-bottom: 22px; font-weight: 700; color: white; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: var(--transition-fast); font-size: 0.9rem; }
+        .footer-links a:hover { color: white; padding-left: 4px; }
+        .footer-links li i { margin-right: 8px; width: 18px; text-align: center; }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        .copyright a { color: #94a3b8; text-decoration: none; }
+        .copyright a:hover { color: white; }
+
+        /* ===== Back to Top ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+
+        /* ===== Cookie Consent Banner ===== */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            z-index: 1001;
+            transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .cookie-banner.show { transform: translateY(0); }
+        .cookie-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .cookie-text { font-size: 0.9rem; color: var(--gray); flex: 1; }
+        .cookie-text a { color: var(--primary); text-decoration: underline; }
+        .cookie-buttons { display: flex; gap: 10px; flex-shrink: 0; }
+        .cookie-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-fast);
+            font-family: 'Inter', sans-serif;
+        }
+        .cookie-accept { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .cookie-accept:hover { box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
+        .cookie-decline { background: var(--light-gray); color: var(--dark); }
+        .cookie-decline:hover { background: #cbd5e1; }
+
+        /* ===== Animations ===== */
+        @keyframes countUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== Ripple Effect ===== */
+        .ripple { position: relative; overflow: hidden; }
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            transform: scale(0);
+            animation: rippleAnim 0.6s ease-out;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+        /* ===== Card Tilt Effect ===== */
+        .tilt-card { transform-style: preserve-3d; perspective: 1000px; transition: transform 0.1s ease; }
+
+        /* ===== Skeleton Screen ===== */
+        .skeleton {
+            background: linear-gradient(90deg, var(--light-gray) 25%, #e8ecf1 50%, var(--light-gray) 75%);
+            background-size: 200% 100%;
+            animation: skeletonShimmer 1.5s ease-in-out infinite;
+            border-radius: var(--border-radius-sm);
+        }
+        body.dark-mode .skeleton {
+            background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+            background-size: 200% 100%;
+        }
+        @keyframes skeletonShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-hero { height: 520px; margin-bottom: 0; }
+        .skeleton-title { height: 36px; width: 60%; margin: 0 auto 20px; }
+        .skeleton-text { height: 16px; width: 80%; margin: 0 auto 12px; }
+        .skeleton-text.short { width: 40%; }
+        .skeleton-card { height: 280px; }
+        .skeleton-stats { height: 180px; }
+
+        /* ===== Global Search Modal ===== */
+        .search-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000;
+            display: flex; align-items: flex-start; justify-content: center; padding-top: 15vh;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+        .search-overlay.active { opacity: 1; visibility: visible; }
+        .search-modal {
+            background: white; border-radius: 20px; width: 90%; max-width: 600px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25); overflow: hidden;
+            transform: translateY(-20px); transition: transform 0.3s ease;
+        }
+        .search-overlay.active .search-modal { transform: translateY(0); }
+        body.dark-mode .search-modal { background: #1e293b; }
+        .search-header {
+            display: flex; align-items: center; padding: 20px 24px; gap: 14px; border-bottom: 1px solid var(--light-gray);
+        }
+        .search-icon { color: var(--gray); font-size: 1.2rem; }
+        .search-input {
+            flex: 1; border: none; outline: none; font-size: 1.1rem; font-family: 'Inter', sans-serif;
+            background: transparent; color: var(--dark);
+        }
+        .search-input::placeholder { color: var(--gray-light); }
+        .search-close { background: none; border: none; cursor: pointer; color: var(--gray); font-size: 1.3rem; padding: 4px 8px; border-radius: 6px; transition: var(--transition-fast); }
+        .search-close:hover { background: var(--light-gray); color: var(--dark); }
+        .search-results { max-height: 50vh; overflow-y: auto; }
+        .search-result-item { display: block; padding: 16px 24px; text-decoration: none; border-bottom: 1px solid var(--light-gray); transition: var(--transition-fast); color: var(--dark); }
+        .search-result-item:hover { background: rgba(99,102,241,0.05); }
+        .search-result-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .search-result-item p { font-size: 0.82rem; color: var(--gray); }
+        .search-empty { padding: 48px 24px; text-align: center; color: var(--gray); }
+        .search-highlight { background: rgba(251,191,36,0.3); padding: 0 2px; border-radius: 2px; }
+
+        /* ===== Language Switcher ===== */
+        .lang-switch {
+            background: none; border: 2px solid var(--light-gray); border-radius: 50px; padding: 6px 14px;
+            cursor: pointer; font-size: 0.82rem; font-weight: 600; font-family: 'Inter', sans-serif;
+            transition: var(--transition); color: var(--dark); display: flex; align-items: center; gap: 4px;
+        }
+        .lang-switch:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* ===== Customer Service Widget ===== */
+        .cs-widget {
+            position: fixed; bottom: 90px; right: 30px; z-index: 998;
+        }
+        .cs-toggle {
+            width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; font-size: 1.4rem; box-shadow: 0 6px 20px rgba(99,102,241,0.4);
+            transition: var(--transition); display: flex; align-items: center; justify-content: center;
+        }
+        .cs-toggle:hover { transform: scale(1.1); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+        .cs-panel {
+            position: absolute; bottom: 70px; right: 0; width: 340px; background: white; border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2); overflow: hidden; display: none; flex-direction: column;
+        }
+        body.dark-mode .cs-panel { background: #1e293b; }
+        .cs-panel.open { display: flex; }
+        .cs-panel-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;
+            padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .cs-panel-header h4 { font-size: 1rem; }
+        .cs-panel-close { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; opacity: 0.8; }
+        .cs-panel-close:hover { opacity: 1; }
+        .cs-messages { padding: 16px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .cs-msg { padding: 10px 14px; border-radius: 12px; font-size: 0.88rem; line-height: 1.5; max-width: 85%; }
+        .cs-msg.bot { background: var(--light); color: var(--dark); align-self: flex-start; border-bottom-left-radius: 4px; }
+        body.dark-mode .cs-msg.bot { background: #334155; color: #e2e8f0; }
+        .cs-msg.user { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .cs-quick-replies { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
+        .cs-qr-btn {
+            background: var(--light); border: 1px solid var(--light-gray); border-radius: 50px;
+            padding: 8px 16px; font-size: 0.82rem; cursor: pointer; transition: var(--transition-fast);
+            font-family: 'Inter', sans-serif; color: var(--dark);
+        }
+        body.dark-mode .cs-qr-btn { background: #334155; color: #e2e8f0; border-color: #475569; }
+        .cs-qr-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* ===== Email Subscription ===== */
+        .subscribe-section { margin-top: 24px; }
+        .subscribe-form { display: flex; gap: 10px; max-width: 400px; }
+        .subscribe-input {
+            flex: 1; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08); color: white; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+        }
+        .subscribe-input::placeholder { color: #64748b; }
+        .subscribe-input:focus { outline: none; border-color: rgba(255,255,255,0.4); }
+        .subscribe-btn {
+            padding: 12px 24px; border-radius: 10px; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;
+            font-weight: 600; font-size: 0.9rem; transition: var(--transition); white-space: nowrap;
+        }
+        .subscribe-btn:hover { box-shadow: 0 4px 15px rgba(99,102,241,0.4); }
+        .subscribe-msg { margin-top: 10px; font-size: 0.85rem; display: none; }
+        .subscribe-msg.success { display: block; color: var(--success); }
+        .subscribe-msg.error { display: block; color: var(--danger); }
+
+        /* ===== Page Transition ===== */
+        .page-transition {
+            position: fixed; inset: 0; z-index: 9999; background: var(--primary);
+            transform: scaleY(0); transform-origin: top; transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            pointer-events: none;
+        }
+        .page-transition.active { transform: scaleY(1); transform-origin: bottom; }
+
+        /* ===== Section Wave Divider ===== */
+        .section-wave {
+            position: absolute; top: -2px; left: 0; width: 100%; height: 80px; fill: var(--light); z-index: 1;
+        }
+        body.dark-mode .section-wave { fill: #0f172a; }
+        .section-wave-bottom {
+            position: absolute; bottom: -2px; left: 0; width: 100%; height: 80px; fill: var(--light); z-index: 1;
+        }
+        body.dark-mode .section-wave-bottom { fill: #0f172a; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .case-card { min-width: 300px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(255,255,255,0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 24px;
+                box-shadow: var(--shadow-lg);
+                gap: 16px;
+                border-bottom: 1px solid var(--light-gray);
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero { padding: 80px 0 100px; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero p { font-size: 1rem; }
+            .section { padding: 70px 0; }
+            .section-title h2 { font-size: 2rem; }
+            .pricing-card.popular { transform: none; }
+            .pricing-card.popular:hover { transform: translateY(-8px); }
+            .contact-form { padding: 32px 24px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .stat-number { font-size: 2.2rem; }
+            .footer-content { grid-template-columns: 1fr; gap: 30px; }
+            .case-card { min-width: 280px; }
+            .cookie-content { flex-direction: column; text-align: center; }
+            .partners-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.9rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stat-number { font-size: 1.8rem; }
+            .case-card { min-width: 260px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="container">
+            <div class="cookie-content">
+                <div class="cookie-text">
+                    本网站使用 Cookie 以提升您的浏览体验、分析网站流量并提供个性化内容。继续使用即表示您同意我们的 <a href="#">隐私政策</a>。
+                </div>
+                <div class="cookie-buttons">
+                    <button class="cookie-btn cookie-decline" onclick="declineCookies()">拒绝</button>
+                    <button class="cookie-btn cookie-accept" onclick="acceptCookies()">接受全部</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">产品展示</a>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" data-i18n="nav.home">首页</a>
+                    <a href="about.html" data-i18n="nav.about">关于我们</a>
+                    <a href="services.html" data-i18n="nav.services">服务详情</a>
+                    <a href="blog.html" data-i18n="nav.blog">博客</a>
+                    <a href="#features" data-i18n="nav.features">产品特点</a>
+                    <a href="#pricing" data-i18n="nav.pricing">价格方案</a>
+                    <a href="#contact" data-i18n="nav.contact">联系我们</a>
+                    <button class="search-btn" id="searchBtn" aria-label="搜索" title="搜索">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="lang-switch" id="langSwitch" aria-label="切换语言" title="切换语言">EN</button>
+                    <button class="dark-toggle" id="darkToggle" title="切换暗色模式" aria-label="切换暗色模式">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn" id="menuBtn" aria-label="菜单">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-shapes">
+            <svg class="floating-shape shape-1" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="30" r="28" fill="var(--primary)" opacity="0.3"/>
+            </svg>
+            <svg class="floating-shape shape-2" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="5" width="70" height="70" rx="16" fill="var(--secondary)" opacity="0.3"/>
+            </svg>
+            <svg class="floating-shape shape-3" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="25,3 47,47 3,47" fill="var(--accent)" opacity="0.3"/>
+            </svg>
+            <svg class="floating-shape shape-4" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="10" width="50" height="50" rx="10" fill="var(--warning)" opacity="0.3" transform="rotate(45 35 35)"/>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="hero-badge">全新版本 3.0 正式发布</div>
+            <h1 data-i18n="hero.title">专业服务解决方案</h1>
+            <p data-i18n="hero.subtitle">我们提供高效、可靠的产品与服务，帮助企业提升效率、降低成本，实现数字化转型。</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="cta-button ripple" data-i18n="hero.cta1"><i class="fas fa-rocket"></i> 立即咨询</a>
+                <a href="#features" class="cta-button cta-button-outline ripple" data-i18n="hero.cta2"><i class="fas fa-play-circle"></i> 了解更多</a>
+            </div>
+        </div>
+        <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z"/>
+        </svg>
+    </section>
+    <!-- Page Transition -->
+    <div class="page-transition" id="pageTransition"></div>
+
+    <!-- Skeleton Screen -->
+    <div id="skeletonScreen">
+        <div class="skeleton skeleton-hero" style="padding:120px 0 140px;text-align:center;">
+            <div class="skeleton skeleton-title" style="height:20px;width:200px;margin:0 auto 24px;border-radius:50px;"></div>
+            <div class="skeleton skeleton-title" style="height:60px;width:60%;margin:0 auto 24px;"></div>
+            <div class="skeleton skeleton-text" style="margin:0 auto 40px;"></div>
+            <div style="display:flex;gap:16px;justify-content:center;">
+                <div class="skeleton" style="width:160px;height:52px;border-radius:50px;"></div>
+                <div class="skeleton" style="width:160px;height:52px;border-radius:50px;"></div>
+            </div>
+        </div>
+        <div class="skeleton skeleton-stats" style="margin-top:0;"></div>
+        <div style="max-width:1200px;margin:60px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;">
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" style="display:none;">
+
+    <!-- Global Search Modal -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-modal">
+            <div class="search-header">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索页面内容...">
+                <button class="search-close" id="searchClose">&times;</button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <div class="search-empty">输入关键词开始搜索...</div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-building"></i></div>
+                        <div class="stat-number"><span class="countup" data-target="500">0</span>+</div>
+                        <div class="stat-label">服务企业</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                        <div class="stat-number"><span class="countup" data-target="98">0</span>%</div>
+                        <div class="stat-label">客户满意度</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-number"><span class="countup" data-target="99">0</span>.<span class="countup" data-target="9">0</span>%</div>
+                        <div class="stat-label">系统可用率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-globe-asia"></i></div>
+                        <div class="stat-number"><span class="countup" data-target="30">0</span>+</div>
+                        <div class="stat-label">覆盖省市</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">核心优势</span>
+                <h2>产品核心特点</h2>
+                <p>我们的产品经过精心设计，满足企业多样化需求</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>高效性能</h3>
+                    <p>采用先进技术架构，处理速度提升300%，支持高并发访问，确保系统稳定运行。</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-shield-haltered"></i></div>
+                    <h3>安全可靠</h3>
+                    <p>多层安全防护，数据加密存储，定期安全审计，保障企业数据绝对安全。</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-mobile-screen-button"></i></div>
+                    <h3>多端适配</h3>
+                    <p>完美适配PC、平板、手机等设备，提供一致的用户体验，随时随地办公。</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-gears"></i></div>
+                    <h3>灵活定制</h3>
+                    <p>支持模块化配置，可根据企业需求灵活调整功能，满足个性化业务场景。</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>智能分析</h3>
+                    <p>内置AI驱动数据看板，实时监控业务指标，智能预警异常波动，辅助科学决策。</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>专属服务</h3>
+                    <p>配备专属客户成功经理，提供7×24小时全天候支持，确保业务连续性。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Cases Section -->
+    <section class="section section-alt" id="cases">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">客户案例</span>
+                <h2>他们选择了我们</h2>
+                <p>来自各行业领先企业的真实反馈</p>
+            </div>
+            <div class="cases-wrapper" id="casesWrapper">
+                <div class="cases-track" id="casesTrack">
+                    <div class="case-card">
+                        <div class="case-header">
+                            <div class="case-avatar">王</div>
+                            <div>
+                                <div class="case-name">王明远</div>
+                                <div class="case-role">某科技集团 CTO</div>
+                            </div>
+                        </div>
+                        <div class="case-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="case-content">"部署这套解决方案后，我们的研发效率提升了40%，系统稳定性达到了99.99%。技术团队的专业支持让我们非常放心。"</p>
+                        <span class="case-metric"><i class="fas fa-arrow-up"></i> 效率提升 40%</span>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-header">
+                            <div class="case-avatar" style="background: linear-gradient(135deg, #06b6d4, #10b981);">李</div>
+                            <div>
+                                <div class="case-name">李雪琳</div>
+                                <div class="case-role">某金融企业 CIO</div>
+                            </div>
+                        </div>
+                        <div class="case-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="case-content">"安全合规是我们最看重的，这套方案通过了全部安全审计，数据加密等级远超行业标准，让我们在监管检查中从容应对。"</p>
+                        <span class="case-metric"><i class="fas fa-shield"></i> 零安全事故</span>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-header">
+                            <div class="case-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">张</div>
+                            <div>
+                                <div class="case-name">张伟强</div>
+                                <div class="case-role">某零售连锁 CEO</div>
+                            </div>
+                        </div>
+                        <div class="case-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="case-content">"200多家门店的管理变得前所未有的简单，库存周转率提升了25%，客户复购率增长了18%。"</p>
+                        <span class="case-metric"><i class="fas fa-arrow-up"></i> 营收增长 35%</span>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-header">
+                            <div class="case-avatar" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">陈</div>
+                            <div>
+                                <div class="case-name">陈雅文</div>
+                                <div class="case-role">某教育集团 COO</div>
+                            </div>
+                        </div>
+                        <div class="case-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="case-content">"在线教育平台升级后，课程并发承载能力提升至原来的5倍，学员满意度从82%跃升至96%。"</p>
+                        <span class="case-metric"><i class="fas fa-arrow-up"></i> 满意度 +14%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cases-controls">
+                <button class="cases-btn" id="casesPrev" aria-label="上一个"><i class="fas fa-chevron-left"></i></button>
+                <div class="cases-dots" id="casesDots"></div>
+                <button class="cases-btn" id="casesNext" aria-label="下一个"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Logos Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">合作伙伴</span>
+                <h2>值得信赖的伙伴</h2>
+                <p>与各行业领军企业建立深度合作关系</p>
+            </div>
+            <div class="partners-grid">
+                <div class="partner-logo"><span class="logo-text">CloudTech<span class="logo-sub">云计算服务</span></span></div>
+                <div class="partner-logo"><span class="logo-text">DataVault<span class="logo-sub">数据安全</span></span></div>
+                <div class="partner-logo"><span class="logo-text">SmartFlow<span class="logo-sub">智能流程</span></span></div>
+                <div class="partner-logo"><span class="logo-text">NetBridge<span class="logo-sub">网络通信</span></span></div>
+                <div class="partner-logo"><span class="logo-text">AICore<span class="logo-sub">人工智能</span></span></div>
+                <div class="partner-logo"><span class="logo-text">PaySecure<span class="logo-sub">支付安全</span></span></div>
+                <div class="partner-logo"><span class="logo-text">EdgeCompute<span class="logo-sub">边缘计算</span></span></div>
+                <div class="partner-logo"><span class="logo-text">GreenData<span class="logo-sub">绿色数据中心</span></span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section section-alt" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">价格方案</span>
+                <h2>选择适合您的方案</h2>
+                <p>灵活定价，所有方案均包含基础功能，无隐藏费用</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <h3>基础版</h3>
+                    <p class="pricing-desc">适合初创团队和小型企业</p>
+                    <div class="price">¥999<span>/月</span></div>
+                    <p class="price-period">按年付费可享8折优惠</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> 最多10个用户</li>
+                        <li><i class="fas fa-check-circle"></i> 50GB存储空间</li>
+                        <li><i class="fas fa-check-circle"></i> 基础功能模块</li>
+                        <li><i class="fas fa-check-circle"></i> 工作日技术支持</li>
+                        <li><i class="fas fa-check-circle"></i> 基础报表功能</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">选择此方案</a>
+                </div>
+                <div class="pricing-card popular reveal">
+                    <div class="popular-badge">最受欢迎</div>
+                    <h3>专业版</h3>
+                    <p class="pricing-desc">适合成长型企业和业务部门</p>
+                    <div class="price">¥2,499<span>/月</span></div>
+                    <p class="price-period">按年付费可享8折优惠</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> 最多50个用户</li>
+                        <li><i class="fas fa-check-circle"></i> 200GB存储空间</li>
+                        <li><i class="fas fa-check-circle"></i> 全部功能模块</li>
+                        <li><i class="fas fa-check-circle"></i> 7×24小时技术支持</li>
+                        <li><i class="fas fa-check-circle"></i> 高级报表与分析</li>
+                        <li><i class="fas fa-check-circle"></i> API接口访问</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">选择此方案</a>
+                </div>
+                <div class="pricing-card reveal">
+                    <h3>企业版</h3>
+                    <p class="pricing-desc">适合大型企业和复杂业务场景</p>
+                    <div class="price">¥5,999<span>/月</span></div>
+                    <p class="price-period">支持私有化部署报价</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> 无限用户</li>
+                        <li><i class="fas fa-check-circle"></i> 1TB存储空间</li>
+                        <li><i class="fas fa-check-circle"></i> 全部功能+定制开发</li>
+                        <li><i class="fas fa-check-circle"></i> 专属客户经理</li>
+                        <li><i class="fas fa-check-circle"></i> 深度数据分析</li>
+                        <li><i class="fas fa-check-circle"></i> 私有化部署选项</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">选择此方案</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">常见问题</span>
+                <h2>您可能想知道</h2>
+                <p>快速解答关于产品和服务的常见疑问</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        如何开始试用你们的产品？
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer"><div class="faq-answer-inner">您可以通过联系我们的销售团队或填写网站上的咨询表单来申请试用。我们会在24小时内与您联系，为您开通14天免费试用账号，并提供一对一的产品引导。</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        数据安全如何保障？
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer"><div class="faq-answer-inner">我们采用AES-256加密技术对数据进行存储和传输加密，所有服务器部署在通过ISO 27001认证的数据中心。同时支持私有化部署，满足企业最高等级的安全合规要求。</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        是否支持与其他系统集成？
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer"><div class="faq-answer-inner">支持。我们提供丰富的RESTful API和Webhook接口，可与ERP、CRM、OA等主流企业系统无缝集成。专业版及以上套餐均包含API访问权限，企业版还支持定制化集成开发。</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        售后服务和技术支持方式有哪些？
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer"><div class="faq-answer-inner">基础版提供工作日9:00-18:00在线技术支持；专业版提供7×24小时全天候支持；企业版配备专属客户成功经理，提供定期巡检、主动预警和上门服务。所有客户均可通过在线工单、电话热线和企业微信获取支持。</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        可以随时升级或降级套餐吗？
+                        <i class="fas fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer"><div class="faq-answer-inner">可以。您可以在管理后台随时自助升级套餐，升级即时生效，费用按天折算。如需降级，请联系客户经理，我们会在当前计费周期结束后执行降级，确保数据和服务平稳过渡。</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <span class="badge">联系我们</span>
+                <h2>立即开启数字化之旅</h2>
+                <p>填写表单，我们的专业顾问将在24小时内与您联系</p>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">姓名 <span style="color:var(--danger);">*</span></label>
+                        <input type="text" id="name" class="form-control" placeholder="请输入您的姓名" required>
+                        <div class="error-message" id="nameError">请输入有效的姓名（2-20个字符）</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">邮箱 <span style="color:var(--danger);">*</span></label>
+                        <input type="email" id="email" class="form-control" placeholder="请输入您的邮箱" required>
+                        <div class="error-message" id="emailError">请输入有效的邮箱地址</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">电话</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="请输入您的联系电话">
+                        <div class="error-message" id="phoneError">请输入有效的手机号码</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">公司名称</label>
+                        <input type="text" id="company" class="form-control" placeholder="请输入您的公司名称">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">咨询内容 <span style="color:var(--danger);">*</span></label>
+                        <textarea id="message" class="form-control" placeholder="请详细描述您的需求..." required></textarea>
+                        <div class="error-message" id="messageError">请输入咨询内容（至少10个字符）</div>
+                    </div>
+                    <button type="submit" class="cta-button" style="width:100%;justify-content:center;">
+                        <i class="fas fa-paper-plane"></i> 提交咨询
+                    </button>
+                    <div class="form-submit-status" id="formStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="#" class="footer-logo">产品展示</a>
+                    <p class="footer-desc">我们致力于为企业提供最优质的产品与服务，助力企业数字化转型，提升核心竞争力。</p>
+                    <div class="subscribe-section">
+                        <h4 style="color:white;font-size:0.95rem;margin-bottom:12px;">订阅新闻简报</h4>
+                        <div class="subscribe-form">
+                            <input type="email" class="subscribe-input" id="subscribeEmail" placeholder="请输入邮箱地址">
+                            <button class="subscribe-btn" id="subscribeBtn">订阅</button>
+                        </div>
+                        <div class="subscribe-msg" id="subscribeMsg"></div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" aria-label="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" aria-label="QQ"><i class="fab fa-qq"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="#features">产品特点</a></li>
+                        <li><a href="#cases">客户案例</a></li>
+                        <li><a href="#pricing">价格方案</a></li>
+                        <li><a href="#faq">常见问题</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>联系我们</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区某某大厦</li>
+                        <li><i class="fas fa-phone"></i> 400-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> contact@example.com</li>
+                        <li><i class="fas fa-clock"></i> 周一至周日 9:00-21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 产品展示. 保留所有权利. | <a href="#">隐私政策</a> | <a href="#">使用条款</a> | <a href="#">Cookie 设置</a></p>
+            </div>
+        </div>
+    </footer>
+
+    </div><!-- End mainContent -->
+
+    <!-- Customer Service Widget -->
+    <div class="cs-widget" id="csWidget">
+        <div class="cs-panel" id="csPanel">
+            <div class="cs-panel-header">
+                <h4><i class="fas fa-headset"></i> 在线客服</h4>
+                <button class="cs-panel-close" id="csClose">&times;</button>
+            </div>
+            <div class="cs-messages" id="csMessages">
+                <div class="cs-msg bot">您好！我是智能客服助手，有什么可以帮您的吗？</div>
+            </div>
+            <div class="cs-quick-replies">
+                <button class="cs-qr-btn" onclick="sendCSMsg('产品咨询')">产品咨询</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('价格方案')">价格方案</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('技术支持')">技术支持</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('预约演示')">预约演示</button>
+            </div>
+        </div>
+        <button class="cs-toggle" id="csToggle" aria-label="在线客服">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        (function() {
+            // ===== Skeleton Screen =====
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    const skeleton = document.getElementById('skeletonScreen');
+                    const mainContent = document.getElementById('mainContent');
+                    if (skeleton) skeleton.style.display = 'none';
+                    if (mainContent) mainContent.style.display = 'block';
+                }, 800);
+            });
+
+            // ===== i18n Multi-Language =====
+            const i18nData = {
+                zh: {
+                    'nav.home': '首页', 'nav.about': '关于我们', 'nav.services': '服务详情',
+                    'nav.blog': '博客', 'nav.features': '产品特点', 'nav.pricing': '价格方案',
+                    'nav.contact': '联系我们',
+                    'hero.title': '专业服务解决方案',
+                    'hero.subtitle': '我们提供高效、可靠的产品与服务，帮助企业提升效率、降低成本，实现数字化转型。',
+                    'hero.cta1': '立即咨询', 'hero.cta2': '了解更多',
+                    'hero.badge': '全新版本 3.0 正式发布',
+                    'search.placeholder': '搜索页面内容...',
+                    'search.empty': '输入关键词开始搜索...',
+                    'search.noresults': '未找到相关内容'
+                },
+                en: {
+                    'nav.home': 'Home', 'nav.about': 'About', 'nav.services': 'Services',
+                    'nav.blog': 'Blog', 'nav.features': 'Features', 'nav.pricing': 'Pricing',
+                    'nav.contact': 'Contact',
+                    'hero.title': 'Professional Service Solutions',
+                    'hero.subtitle': 'We provide efficient, reliable products and services to help enterprises improve efficiency, reduce costs, and achieve digital transformation.',
+                    'hero.cta1': 'Get Started', 'hero.cta2': 'Learn More',
+                    'hero.badge': 'Version 3.0 Now Available',
+                    'search.placeholder': 'Search content...',
+                    'search.empty': 'Type to search...',
+                    'search.noresults': 'No results found'
+                }
+            };
+            let currentLang = localStorage.getItem('lang') || 'zh';
+            const langSwitch = document.getElementById('langSwitch');
+            function applyLang(lang) {
+                currentLang = lang;
+                langSwitch.textContent = lang === 'zh' ? 'EN' : '中';
+                localStorage.setItem('lang', lang);
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.dataset.i18n;
+                    if (i18nData[lang] && i18nData[lang][key]) {
+                        el.textContent = i18nData[lang][key];
+                    }
+                });
+                // Update search placeholder
+                const si = document.getElementById('searchInput');
+                if (si) si.placeholder = i18nData[lang]['search.placeholder'];
+                // Update hero badge
+                const badge = document.querySelector('.hero-badge');
+                if (badge) badge.textContent = i18nData[lang]['hero.badge'];
+            }
+            applyLang(currentLang);
+            langSwitch.addEventListener('click', () => applyLang(currentLang === 'zh' ? 'en' : 'zh'));
+
+            // ===== Global Search =====
+            const searchBtn = document.getElementById('searchBtn');
+            const searchOverlay = document.getElementById('searchOverlay');
+            const searchClose = document.getElementById('searchClose');
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+
+            searchBtn.addEventListener('click', () => {
+                searchOverlay.classList.add('active');
+                setTimeout(() => searchInput.focus(), 300);
+            });
+            searchClose.addEventListener('click', () => searchOverlay.classList.remove('active'));
+            searchOverlay.addEventListener('click', (e) => {
+                if (e.target === searchOverlay) searchOverlay.classList.remove('active');
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') searchOverlay.classList.remove('active');
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    searchOverlay.classList.add('active');
+                    setTimeout(() => searchInput.focus(), 300);
+                }
+            });
+
+            const pageSearchData = [
+                { title: '产品核心特点', desc: '高效性能、安全可靠、多端适配、灵活定制、智能分析、专属服务', url: '#features' },
+                { title: '客户案例', desc: '各行业领先企业的真实反馈与成功案例', url: '#cases' },
+                { title: '价格方案', desc: '基础版、专业版、企业版灵活定价方案', url: '#pricing' },
+                { title: '常见问题', desc: '产品试用、数据安全、系统集成、售后服务、套餐升级', url: '#faq' },
+                { title: '数据统计', desc: '服务企业500+、客户满意度98%、系统可用率99.9%、覆盖30+省市', url: '#stats' },
+                { title: '合作伙伴', desc: 'CloudTech、DataVault、SmartFlow、NetBridge、AICore等', url: '#partners' },
+                { title: '关于我们', desc: '公司故事、团队介绍、企业愿景、发展里程碑', url: 'about.html' },
+                { title: '服务详情', desc: '服务列表、技术栈展示、服务流程', url: 'services.html' },
+                { title: '博客文章', desc: '技术分享、行业动态、产品更新', url: 'blog.html' }
+            ];
+
+            searchInput.addEventListener('input', () => {
+                const query = searchInput.value.trim().toLowerCase();
+                if (!query) {
+                    searchResults.innerHTML = '<div class="search-empty">' + (i18nData[currentLang]['search.empty'] || '输入关键词开始搜索...') + '</div>';
+                    return;
+                }
+                const hits = pageSearchData.filter(item =>
+                    item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query)
+                );
+                if (hits.length === 0) {
+                    searchResults.innerHTML = '<div class="search-empty">' + (i18nData[currentLang]['search.noresults'] || '未找到相关内容') + '</div>';
+                } else {
+                    const highlight = (text, q) => text.replace(new RegExp(`(${q})`, 'gi'), '<span class="search-highlight">$1</span>');
+                    searchResults.innerHTML = hits.map(h =>
+                        '<a href="' + h.url + '" class="search-result-item">' +
+                        '<h4>' + highlight(h.title, query) + '</h4>' +
+                        '<p>' + highlight(h.desc, query) + '</p></a>'
+                    ).join('');
+                    searchResults.querySelectorAll('a').forEach(a => {
+                        a.addEventListener('click', () => searchOverlay.classList.remove('active'));
+                    });
+                }
+            });
+
+            // ===== Dark Mode Toggle =====
+            const darkToggle = document.getElementById('darkToggle');
+            const darkIcon = darkToggle.querySelector('i');
+            const body = document.body;
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                body.classList.add('dark-mode');
+                darkIcon.className = 'fas fa-sun';
+            }
+
+            darkToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                darkIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            });
+
+            // ===== Cookie Banner =====
+            const cookieBanner = document.getElementById('cookieBanner');
+            if (!localStorage.getItem('cookieConsent')) {
+                setTimeout(() => cookieBanner.classList.add('show'), 500);
+            }
+
+            window.acceptCookies = function() {
+                localStorage.setItem('cookieConsent', 'accepted');
+                cookieBanner.classList.remove('show');
+            };
+            window.declineCookies = function() {
+                localStorage.setItem('cookieConsent', 'declined');
+                cookieBanner.classList.remove('show');
+            };
+
+            // ===== Mobile Menu =====
+            const menuBtn = document.getElementById('menuBtn');
+            const navLinks = document.getElementById('navLinks');
+            menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+            document.addEventListener('click', (e) => {
+                if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
+                    navLinks.classList.remove('active');
+                }
+            });
+
+            // ===== Navbar Scroll Effect =====
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 60);
+            });
+
+            // ===== Back to Top =====
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                backToTop.classList.toggle('visible', window.scrollY > 600);
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ===== Smooth Scrolling =====
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({ top: targetElement.offsetTop - 80, behavior: 'smooth' });
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+
+            // ===== Ripple Effect =====
+            document.addEventListener('click', (e) => {
+                const rippleEl = e.target.closest('.ripple');
+                if (!rippleEl) return;
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple-effect';
+                const rect = rippleEl.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                rippleEl.appendChild(ripple);
+                ripple.addEventListener('animationend', () => ripple.remove());
+            });
+
+            // ===== Card Tilt Effect =====
+            document.querySelectorAll('.feature-card.tilt-card, .pricing-card.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+
+            // ===== Scroll Reveal =====
+            const reveals = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+            reveals.forEach(el => revealObserver.observe(el));
+
+            // ===== Count Up Animation =====
+            const countupEls = document.querySelectorAll('.countup');
+            const countupObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.target);
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        const update = () => {
+                            current += step;
+                            if (current >= target) { el.textContent = target; return; }
+                            el.textContent = Math.floor(current);
+                            requestAnimationFrame(update);
+                        };
+                        update();
+                        countupObserver.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+            countupEls.forEach(el => countupObserver.observe(el));
+
+            // ===== FAQ Accordion =====
+            document.querySelectorAll('.faq-question').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.parentElement;
+                    const isActive = item.classList.contains('active');
+                    document.querySelectorAll('.faq-item.active').forEach(active => active.classList.remove('active'));
+                    if (!isActive) item.classList.add('active');
+                });
+            });
+
+            // ===== Cases Carousel =====
+            const track = document.getElementById('casesTrack');
+            const cards = track.querySelectorAll('.case-card');
+            const dotsContainer = document.getElementById('casesDots');
+            const totalCards = cards.length;
+            let cardsPerView = 3;
+            let currentIndex = 0;
+
+            function getCardsPerView() {
+                const w = window.innerWidth;
+                if (w <= 480) return 1;
+                if (w <= 768) return 1;
+                if (w <= 1024) return 2;
+                return 3;
+            }
+
+            function updateCarousel() {
+                cardsPerView = getCardsPerView();
+                const maxIndex = Math.max(0, totalCards - cardsPerView);
+                if (currentIndex > maxIndex) currentIndex = maxIndex;
+                const cardWidth = cards[0].offsetWidth + 24;
+                track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+                dotsContainer.innerHTML = '';
+                for (let i = 0; i <= maxIndex; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'cases-dot' + (i === currentIndex ? ' active' : '');
+                    dot.setAttribute('aria-label', '第'+(i+1)+'组');
+                    dot.addEventListener('click', () => { currentIndex = i; updateCarousel(); });
+                    dotsContainer.appendChild(dot);
+                }
+                const showControls = maxIndex > 0;
+                document.getElementById('casesPrev').style.display = showControls ? 'flex' : 'none';
+                document.getElementById('casesNext').style.display = showControls ? 'flex' : 'none';
+                dotsContainer.style.display = showControls ? 'flex' : 'none';
+            }
+
+            document.getElementById('casesPrev').addEventListener('click', () => {
+                if (currentIndex > 0) { currentIndex--; updateCarousel(); }
+            });
+            document.getElementById('casesNext').addEventListener('click', () => {
+                if (currentIndex < totalCards - cardsPerView) { currentIndex++; updateCarousel(); }
+            });
+
+            updateCarousel();
+            window.addEventListener('resize', updateCarousel);
+
+            let touchStartX = 0, touchEndX = 0;
+            track.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+            track.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0 && currentIndex < totalCards - cardsPerView) { currentIndex++; }
+                    else if (diff < 0 && currentIndex > 0) { currentIndex--; }
+                    updateCarousel();
+                }
+            }, { passive: true });
+
+            // ===== Contact Form Validation =====
+            const contactForm = document.getElementById('contactForm');
+            const formStatus = document.getElementById('formStatus');
+
+            function showError(fieldId, errorId, isValid) {
+                const field = document.getElementById(fieldId);
+                const error = document.getElementById(errorId);
+                if (!isValid) { field.classList.add('error'); field.classList.remove('success'); error.classList.add('show'); }
+                else { field.classList.remove('error'); field.classList.add('success'); error.classList.remove('show'); }
+            }
+            function validateName() { const v = document.getElementById('name').value.trim(); const ok = v.length >= 2 && v.length <= 20; showError('name', 'nameError', ok); return ok; }
+            function validateEmail() { const v = document.getElementById('email').value.trim(); const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); showError('email', 'emailError', ok); return ok; }
+            function validatePhone() { const v = document.getElementById('phone').value.trim(); const ok = v === '' || /^1[3-9]\d{9}$/.test(v); showError('phone', 'phoneError', ok); return ok; }
+            function validateMessage() { const v = document.getElementById('message').value.trim(); const ok = v.length >= 10; showError('message', 'messageError', ok); return ok; }
+
+            document.getElementById('name').addEventListener('blur', validateName);
+            document.getElementById('email').addEventListener('blur', validateEmail);
+            document.getElementById('phone').addEventListener('blur', validatePhone);
+            document.getElementById('message').addEventListener('blur', validateMessage);
+
+            ['name','email','phone','message'].forEach(id => {
+                document.getElementById(id).addEventListener('input', function() {
+                    this.classList.remove('error','success');
+                    document.getElementById(id+'Error').classList.remove('show');
+                });
+            });
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nv=validateName(), ev=validateEmail(), pv=validatePhone(), mv=validateMessage();
+                formStatus.className='form-submit-status'; formStatus.textContent='';
+                if(!nv||!ev||!pv||!mv){ formStatus.className='form-submit-status error'; formStatus.textContent='请修正表单中的错误后再提交'; return; }
+                const name=document.getElementById('name').value.trim();
+                const email=document.getElementById('email').value.trim();
+                const btn=contactForm.querySelector('button[type="submit"]');
+                const orig=btn.innerHTML;
+                btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> 提交中...'; btn.disabled=true;
+                setTimeout(()=>{
+                    formStatus.className='form-submit-status success';
+                    formStatus.textContent='感谢 '+name+'！我们已收到您的咨询，将在24小时内通过 '+email+' 联系您。';
+                    btn.innerHTML=orig; btn.disabled=false; contactForm.reset();
+                    document.querySelectorAll('.form-control').forEach(el=>el.classList.remove('success','error'));
+                },1200);
+            });
+
+            // ===== Customer Service Widget =====
+            const csToggle = document.getElementById('csToggle');
+            const csPanel = document.getElementById('csPanel');
+            const csClose = document.getElementById('csClose');
+            const csMessages = document.getElementById('csMessages');
+
+            csToggle.addEventListener('click', () => csPanel.classList.toggle('open'));
+            csClose.addEventListener('click', () => csPanel.classList.remove('open'));
+
+            const csReplies = {
+                '产品咨询': '我们的产品涵盖云计算、数据分析、安全防护等多个领域。请问您对哪个方向比较感兴趣？',
+                '价格方案': '我们提供基础版(¥999/月)、专业版(¥2,499/月)和企业版(¥5,999/月)三种方案。专业版最受欢迎，包含全部功能模块和7×24小时支持。需要了解哪个方案的详细信息？',
+                '技术支持': '我们的技术团队提供7×24小时在线支持（专业版及以上）。您可以提交工单、拨打400热线或通过企业微信联系我们。请问您遇到了什么问题？',
+                '预约演示': '好的！请填写网站底部的联系表单，或直接发送邮件到 contact@example.com，我们的顾问会在24小时内与您联系安排演示。'
+            };
+
+            window.sendCSMsg = function(msg) {
+                const userMsg = document.createElement('div');
+                userMsg.className = 'cs-msg user';
+                userMsg.textContent = msg;
+                csMessages.appendChild(userMsg);
+
+                setTimeout(() => {
+                    const reply = document.createElement('div');
+                    reply.className = 'cs-msg bot';
+                    reply.textContent = csReplies[msg] || '感谢您的咨询，请留下联系方式，我们会有专人跟进。';
+                    csMessages.appendChild(reply);
+                    csMessages.scrollTop = csMessages.scrollHeight;
+                }, 600);
+                csMessages.scrollTop = csMessages.scrollHeight;
+            };
+
+            // ===== Email Subscription =====
+            const subscribeBtn = document.getElementById('subscribeBtn');
+            const subscribeEmail = document.getElementById('subscribeEmail');
+            const subscribeMsg = document.getElementById('subscribeMsg');
+            subscribeBtn.addEventListener('click', () => {
+                const email = subscribeEmail.value.trim();
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    subscribeMsg.className = 'subscribe-msg error';
+                    subscribeMsg.textContent = '请输入有效的邮箱地址';
+                    return;
+                }
+                subscribeBtn.textContent = '发送中...';
+                subscribeBtn.disabled = true;
+                setTimeout(() => {
+                    subscribeMsg.className = 'subscribe-msg success';
+                    subscribeMsg.textContent = '订阅成功！感谢您的关注。';
+                    subscribeEmail.value = '';
+                    subscribeBtn.textContent = '订阅';
+                    subscribeBtn.disabled = false;
+                }, 1000);
+            });
+
+            // ===== Page Transition =====
+            document.querySelectorAll('.nav-links a[href$=".html"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    const transition = document.getElementById('pageTransition');
+                    transition.classList.add('active');
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 500);
+                });
+            });
+
+            // ===== Keyboard Shortcut: Ctrl+K for search =====
+            // Already handled in the search keydown listener above
+        })();
+    </script>
+</body>
+</html>

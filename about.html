@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 | 专业服务解决方案</title>
+    <meta name="description" content="了解我们的团队故事、企业愿景与发展历程">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1; --primary-dark: #4f46e5; --primary-light: #a5b4fc;
+            --secondary: #ec4899; --secondary-light: #f9a8d4; --accent: #06b6d4;
+            --light: #f8fafc; --dark: #0f172a; --dark-2: #1e293b;
+            --gray: #64748b; --gray-light: #94a3b8; --light-gray: #e2e8f0;
+            --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+            --border-radius: 16px; --border-radius-sm: 10px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px -8px rgba(0,0,0,0.12); --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.18);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body.dark-mode {
+            --light: #0f172a; --dark: #f1f5f9; --dark-2: #e2e8f0;
+            --gray: #94a3b8; --gray-light: #64748b; --light-gray: #334155;
+            background-color: #020617; color: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7; color: var(--dark); background-color: var(--light);
+            transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--light); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gray); }
+        ::selection { background: rgba(99,102,241,0.25); color: var(--primary-dark); }
+        body.dark-mode ::selection { background: rgba(165,180,252,0.3); color: #c7d2fe; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Navbar */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(0,0,0,0.04); transition: var(--transition);
+        }
+        body.dark-mode header { background-color: rgba(15,23,42,0.9); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        header.scrolled { box-shadow: var(--shadow); background-color: rgba(255,255,255,0.95); }
+        body.dark-mode header.scrolled { background-color: rgba(15,23,42,0.95); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; transition: padding 0.3s ease; }
+        header.scrolled .navbar { padding: 10px 0; }
+        .logo { font-size: 26px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.95rem; transition: var(--transition-fast); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 2px; transition: width 0.3s ease; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        body.dark-mode .nav-links a { color: #e2e8f0; }
+        .nav-actions { display: flex; gap: 8px; align-items: center; }
+        .icon-btn {
+            background: none; border: 2px solid var(--light-gray); border-radius: 50%;
+            width: 38px; height: 38px; cursor: pointer; font-size: 0.95rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition); color: var(--dark);
+        }
+        .icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: scale(1.05); }
+        body.dark-mode .icon-btn { color: #e2e8f0; border-color: #334155; }
+        .lang-btn { width: auto; border-radius: 20px; padding: 0 12px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 24px; color: var(--dark); cursor: pointer; }
+        body.dark-mode .mobile-menu-btn { color: #e2e8f0; }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 80px 0; text-align: center;
+            background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 40%, #ecfeff 70%, #f0f9ff 100%);
+            position: relative; overflow: hidden;
+        }
+        body.dark-mode .page-hero { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+        .page-hero h1 { font-size: 3rem; font-weight: 900; margin-bottom: 16px; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: fadeInUp 0.8s ease; }
+        body.dark-mode .page-hero h1 { background: linear-gradient(135deg, #a5b4fc, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .page-hero p { font-size: 1.15rem; color: var(--gray); max-width: 600px; margin: 0 auto; animation: fadeInUp 0.8s ease 0.1s both; }
+        body.dark-mode .page-hero p { color: #94a3b8; }
+
+        /* SVG Wave Divider */
+        .wave-divider { position: relative; height: 80px; overflow: hidden; margin-top: -1px; }
+        .wave-divider svg { position: absolute; bottom: 0; width: 100%; height: 80px; }
+        .wave-divider.bottom svg { transform: rotate(180deg); }
+
+        /* Section */
+        .section { padding: 100px 0; }
+        .section-alt { background-color: rgba(99,102,241,0.02); }
+        body.dark-mode .section-alt { background-color: rgba(255,255,255,0.02); }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .badge { display: inline-block; background: rgba(99,102,241,0.1); color: var(--primary); padding: 6px 18px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+        .section-title h2 { font-size: 2.6rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
+        .section-title p { color: var(--gray); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+        body.dark-mode .section-title p { color: #94a3b8; }
+
+        /* Mission & Vision */
+        .mission-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .mission-card {
+            background: white; padding: 40px 30px; border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm); text-align: center; transition: var(--transition-slow);
+            border: 1px solid transparent; position: relative; overflow: hidden;
+        }
+        .mission-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transform: scaleX(0); transition: transform 0.4s ease; }
+        .mission-card:hover::before { transform: scaleX(1); }
+        .mission-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); border-color: rgba(99,102,241,0.1); }
+        .mission-icon { font-size: 2.5rem; margin-bottom: 20px; color: var(--primary); }
+        .mission-card h3 { font-size: 1.4rem; margin-bottom: 12px; font-weight: 700; }
+        .mission-card p { color: var(--gray); font-size: 0.95rem; line-height: 1.7; }
+        body.dark-mode .mission-card { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .mission-card p { color: #94a3b8; }
+
+        /* Timeline */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; padding-left: 40px; }
+        .timeline::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent)); border-radius: 3px; }
+        .timeline-item { position: relative; margin-bottom: 48px; padding-left: 40px; }
+        .timeline-dot {
+            position: absolute; left: -31px; top: 4px; width: 18px; height: 18px;
+            border-radius: 50%; background: white; border: 4px solid var(--primary);
+            box-shadow: 0 0 0 6px rgba(99,102,241,0.1); transition: var(--transition);
+        }
+        .timeline-item:hover .timeline-dot { border-color: var(--secondary); box-shadow: 0 0 0 12px rgba(236,72,153,0.15); transform: scale(1.3); }
+        .timeline-year { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; letter-spacing: 1px; }
+        .timeline-item h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+        .timeline-item p { color: var(--gray); font-size: 0.95rem; }
+        body.dark-mode .timeline-dot { background: #1e293b; }
+        body.dark-mode .timeline-item p { color: #94a3b8; }
+
+        /* Team */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+        .team-card {
+            background: white; border-radius: var(--border-radius); overflow: hidden;
+            box-shadow: var(--shadow-sm); text-align: center; transition: var(--transition-slow);
+            border: 1px solid transparent; cursor: default;
+        }
+        .team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); border-color: rgba(99,102,241,0.1); }
+        .team-avatar {
+            width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+            font-size: 3.5rem; font-weight: 900; color: white; position: relative; overflow: hidden;
+        }
+        .team-avatar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.2) 100%); }
+        .team-info { padding: 24px 20px; }
+        .team-info h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+        .team-role { color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
+        .team-bio { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+        .team-social { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+        .team-social a { color: var(--gray-light); font-size: 0.9rem; transition: var(--transition-fast); }
+        .team-social a:hover { color: var(--primary); }
+        body.dark-mode .team-card { background: #1e293b; }
+        body.dark-mode .team-bio { color: #94a3b8; }
+
+        /* Stats Banner */
+        .stats-banner {
+            padding: 60px 0; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+            color: white; position: relative; overflow: hidden;
+        }
+        .stats-banner::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-number { font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, #a5b4fc, #f9a8d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 8px; }
+        .stat-label { font-size: 1rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+        /* Footer */
+        footer { background-color: #0f172a; color: #e2e8f0; padding: 70px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+        .footer-logo { font-size: 28px; font-weight: 800; color: white; margin-bottom: 18px; display: block; text-decoration: none; }
+        .footer-desc { color: #94a3b8; font-size: 0.95rem; max-width: 320px; }
+        .social-links { display: flex; gap: 12px; margin-top: 24px; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; background-color: rgba(255,255,255,0.08); border-radius: 12px; color: #cbd5e1; text-decoration: none; transition: var(--transition); font-size: 1.1rem; }
+        .social-links a:hover { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; transform: translateY(-3px); }
+        .footer-links h4 { font-size: 1.1rem; margin-bottom: 22px; font-weight: 700; color: white; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: var(--transition-fast); font-size: 0.9rem; }
+        .footer-links a:hover { color: white; padding-left: 4px; }
+        .footer-subscribe { display: flex; gap: 8px; margin-top: 16px; }
+        .footer-subscribe input { flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: white; font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .footer-subscribe input::placeholder { color: #64748b; }
+        .footer-subscribe button { padding: 10px 16px; border-radius: 8px; border: none; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-weight: 600; cursor: pointer; transition: var(--transition-fast); white-space: nowrap; font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .footer-subscribe button:hover { box-shadow: 0 4px 12px rgba(99,102,241,0.4); }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08); color: #64748b; font-size: 0.85rem; }
+        .copyright a { color: #94a3b8; text-decoration: none; }
+        .copyright a:hover { color: white; }
+
+        /* Chat Widget */
+        .chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+        .chat-btn {
+            width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; font-size: 1.4rem; box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+            transition: var(--transition); position: relative;
+        }
+        .chat-btn:hover { transform: scale(1.08); }
+        .chat-btn .pulse { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--primary); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+        .chat-popup {
+            position: absolute; bottom: 70px; right: 0; width: 340px; background: white;
+            border-radius: var(--border-radius); box-shadow: var(--shadow-xl); overflow: hidden;
+            display: none; flex-direction: column; max-height: 450px;
+        }
+        .chat-popup.open { display: flex; animation: fadeInUp 0.3s ease; }
+        .chat-header { padding: 16px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header h4 { font-size: 0.95rem; font-weight: 600; }
+        .chat-close { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; }
+        .chat-body { padding: 16px; flex: 1; overflow-y: auto; max-height: 280px; display: flex; flex-direction: column; gap: 12px; }
+        .chat-msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; animation: fadeInUp 0.3s ease; }
+        .chat-msg.bot { background: #f1f5f9; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .chat-msg.user { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        body.dark-mode .chat-msg.bot { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .chat-popup { background: #0f172a; }
+        .chat-input-wrap { padding: 12px 16px; border-top: 1px solid var(--light-gray); display: flex; gap: 8px; }
+        .chat-input-wrap input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--light-gray); font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .chat-input-wrap button { padding: 10px 16px; border-radius: 8px; border: none; background: var(--primary); color: white; cursor: pointer; font-size: 0.85rem; transition: var(--transition-fast); }
+        .chat-input-wrap button:hover { background: var(--primary-dark); }
+        body.dark-mode .chat-input-wrap { border-color: #334155; }
+        body.dark-mode .chat-input-wrap input { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 100px; width: 48px; height: 48px;
+            border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; border: none; cursor: pointer; font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.4); z-index: 999;
+            opacity: 0; visibility: hidden; transform: translateY(20px); transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+
+        /* Enhanced Chat Widget */
+        .cs-widget { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+        .cs-toggle {
+            width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; font-size: 1.4rem; box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+            transition: var(--transition); display: flex; align-items: center; justify-content: center;
+        }
+        .cs-toggle:hover { transform: scale(1.08); }
+        .cs-panel {
+            position: absolute; bottom: 70px; right: 0; width: 340px; background: white;
+            border-radius: var(--border-radius); box-shadow: var(--shadow-xl); overflow: hidden;
+            display: none; flex-direction: column; max-height: 450px;
+        }
+        .cs-panel.open { display: flex; animation: fadeInUp 0.3s ease; }
+        .cs-panel-header {
+            padding: 16px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; display: flex; justify-content: space-between; align-items: center;
+        }
+        .cs-panel-header h4 { font-size: 0.95rem; font-weight: 600; margin: 0; }
+        .cs-panel-close { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; }
+        .cs-messages { padding: 16px; flex: 1; overflow-y: auto; max-height: 280px; display: flex; flex-direction: column; gap: 12px; }
+        .cs-msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; animation: fadeInUp 0.3s ease; }
+        .cs-msg.bot { background: #f1f5f9; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .cs-msg.user { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .cs-quick-replies { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--light-gray); }
+        .cs-qr-btn {
+            padding: 8px 12px; border-radius: 8px; border: 1px solid var(--light-gray); background: white;
+            font-size: 0.8rem; cursor: pointer; transition: var(--transition-fast); color: var(--dark);
+        }
+        .cs-qr-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+        body.dark-mode .cs-panel { background: #0f172a; }
+        body.dark-mode .cs-msg.bot { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .cs-qr-btn { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+        body.dark-mode .cs-qr-btn:hover { background: #2d3748; border-color: var(--primary); }
+
+        /* Subscribe Modal */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: white; border-radius: var(--border-radius); padding: 36px; max-width: 440px; width: 90%; text-align: center; position: relative; animation: fadeInUp 0.4s ease; }
+        body.dark-mode .modal-box { background: #1e293b; }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--gray); }
+        .modal-box h3 { font-size: 1.5rem; margin-bottom: 8px; }
+        .modal-box p { color: var(--gray); margin-bottom: 24px; font-size: 0.9rem; }
+        .modal-box .form-control { margin-bottom: 16px; }
+        .modal-box .cta-button { width: 100%; justify-content: center; }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Ripple */
+        .ripple { position: relative; overflow: hidden; }
+        .ripple-effect { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4); transform: scale(0); animation: rippleAnim 0.6s ease-out forwards; pointer-events: none; }
+        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+        /* Skeleton */
+        .skeleton { background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
+        body.dark-mode .skeleton { background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%); background-size: 200% 100%; }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+        /* Cookie Banner */
+        .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,41,59,0.97); backdrop-filter: blur(12px); z-index: 5000; padding: 16px 0; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); border-top: 1px solid rgba(255,255,255,0.08); }
+        .cookie-banner.show { transform: translateY(0); }
+        .cookie-content { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+        .cookie-text { color: #cbd5e1; font-size: 0.9rem; flex: 1; min-width: 280px; }
+        .cookie-text a { color: #a5b4fc; text-decoration: underline; }
+        .cookie-buttons { display: flex; gap: 10px; flex-shrink: 0; }
+        .cookie-btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.85rem; transition: var(--transition-fast); font-family: 'Inter', sans-serif; }
+        .cookie-accept { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .cookie-accept:hover { box-shadow: 0 4px 15px rgba(99,102,241,0.4); }
+        .cookie-decline { background: rgba(255,255,255,0.1); color: #94a3b8; }
+        .cookie-decline:hover { background: rgba(255,255,255,0.18); color: #e2e8f0; }
+
+        /* Page Transition */
+        .page-transition { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, var(--primary), var(--secondary)); pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+        .page-transition.active { opacity: 1; }
+
+        /* Tilt & Ripple */
+        .ripple { position: relative; overflow: hidden; }
+        .ripple-effect { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4); transform: scale(0); animation: rippleAnim 0.6s ease-out forwards; pointer-events: none; }
+        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+        .tilt-card { transition: transform 0.15s ease-out, box-shadow 0.3s ease; }
+
+        /* Floating Shapes */
+        .floating-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .floating-shape { position: absolute; animation: floatShape 8s ease-in-out infinite; }
+        .shape-1 { top: 15%; left: 8%; width: 60px; animation-delay: 0s; }
+        .shape-2 { top: 60%; right: 10%; width: 80px; animation-delay: 2s; }
+        .shape-3 { bottom: 20%; left: 20%; width: 50px; animation-delay: 4s; }
+        .shape-4 { top: 30%; right: 25%; width: 70px; animation-delay: 6s; }
+        @keyframes floatShape { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-25px) rotate(8deg); } }
+
+        /* Search Modal */
+        .search-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 3000; display: none; align-items: flex-start; justify-content: center; padding-top: 120px; backdrop-filter: blur(6px); }
+        .search-overlay.open { display: flex; }
+        .search-box { background: white; border-radius: var(--border-radius); padding: 24px; width: 90%; max-width: 600px; box-shadow: var(--shadow-xl); animation: fadeInUp 0.3s ease; }
+        body.dark-mode .search-box { background: #1e293b; }
+        .search-input-wrap { display: flex; gap: 12px; }
+        .search-input-wrap input { flex: 1; padding: 14px 18px; border-radius: 12px; border: 2px solid var(--light-gray); font-size: 1rem; font-family: 'Inter', sans-serif; transition: var(--transition-fast); }
+        .search-input-wrap input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
+        body.dark-mode .search-input-wrap input { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+        .search-results { margin-top: 16px; max-height: 300px; overflow-y: auto; }
+        .search-result-item { padding: 12px; border-radius: 8px; cursor: pointer; transition: var(--transition-fast); text-decoration: none; color: var(--dark); display: block; }
+        .search-result-item:hover { background: rgba(99,102,241,0.05); }
+        body.dark-mode .search-result-item { color: #e2e8f0; }
+        body.dark-mode .search-result-item:hover { background: rgba(99,102,241,0.1); }
+        .search-result-item .highlight { color: var(--primary); font-weight: 600; }
+        .no-results { text-align: center; color: var(--gray); padding: 20px; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .mission-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background-color: rgba(255,255,255,0.98); backdrop-filter: blur(20px); flex-direction: column; padding: 24px; box-shadow: var(--shadow-lg); gap: 16px; border-bottom: 1px solid var(--light-gray); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .section-title h2 { font-size: 1.8rem; }
+            .section { padding: 70px 0; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr; gap: 30px; }
+            .chat-popup { width: 300px; right: -10px; }
+            .back-to-top { right: 90px; }
+            .mission-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .team-grid { grid-template-columns: 1fr; }
+            .chat-popup { width: 280px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="container">
+            <div class="cookie-content">
+                <div class="cookie-text">本网站使用 Cookie 以提升您的浏览体验、分析网站流量并提供个性化内容。继续使用即表示您同意我们的 <a href="#">隐私政策</a>。</div>
+                <div class="cookie-buttons">
+                    <button class="cookie-btn cookie-decline" onclick="declineCookies()">拒绝</button>
+                    <button class="cookie-btn cookie-accept" onclick="acceptCookies()">接受全部</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <div class="search-input-wrap">
+                <input type="text" id="searchInput" placeholder="搜索页面内容..." autofocus>
+                <button class="icon-btn" onclick="closeSearch()" aria-label="关闭"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Subscribe Modal -->
+    <div class="modal-overlay" id="subscribeModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeSubscribe()"><i class="fas fa-times"></i></button>
+            <div style="font-size:3rem;margin-bottom:12px;">📬</div>
+            <h3>订阅我们的资讯</h3>
+            <p>获取最新产品动态和行业洞察，每周一封精选邮件</p>
+            <input type="email" class="form-control" id="subscribeEmail" placeholder="请输入您的邮箱" style="padding:14px;border-radius:10px;border:2px solid var(--light-gray);width:100%;font-family:'Inter',sans-serif;">
+            <button class="cta-button" onclick="submitSubscribe()" style="margin-top:12px;width:100%;justify-content:center;">立即订阅</button>
+            <div id="subscribeMsg" style="margin-top:12px;font-size:0.85rem;"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="page-transition" id="pageTransition"></div>
+    <div id="skeletonScreen">
+        <div class="skeleton" style="padding:80px 0;text-align:center;">
+            <div class="skeleton" style="height:50px;width:60%;margin:0 auto 24px;border-radius:12px;"></div>
+            <div class="skeleton" style="height:18px;width:40%;margin:0 auto;"></div>
+        </div>
+    </div>
+    <div id="mainContent" style="display:none;">
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">产品展示</a>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">首页</a>
+                    <a href="about.html" class="active">关于我们</a>
+                    <a href="services.html">服务详情</a>
+                    <a href="blog.html">博客</a>
+                    <a href="index.html#contact">联系我们</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="icon-btn" onclick="openSearch()" aria-label="搜索" title="搜索"><i class="fas fa-search"></i></button>
+                    <button class="icon-btn lang-btn" id="langToggle" title="Switch to English">EN</button>
+                    <button class="icon-btn" id="darkToggle" title="切换暗色模式" aria-label="切换暗色模式"><i class="fas fa-moon"></i></button>
+                    <button class="mobile-menu-btn" id="menuBtn" aria-label="菜单"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="floating-shapes">
+            <svg class="floating-shape shape-1" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="28" fill="var(--primary)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-2" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="70" height="70" rx="16" fill="var(--secondary)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-3" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><polygon points="25,3 47,47 3,47" fill="var(--accent)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-4" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="50" height="50" rx="10" fill="var(--warning)" opacity="0.3" transform="rotate(45 35 35)"/></svg>
+        </div>
+        <div class="container">
+            <h1 data-i18n="about_hero_title">关于我们</h1>
+            <p data-i18n="about_hero_desc">一支充满激情的团队，致力于用技术驱动商业变革</p>
+        </div>
+    </section>
+
+    <!-- SVG Wave -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path d="M0,40 C240,100 480,0 720,40 C960,80 1200,0 1440,60 L1440,0 L0,0 Z" fill="var(--light, #f8fafc)"/>
+        </svg>
+    </div>
+
+    <!-- Mission & Vision -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge" data-i18n="mission_badge">我们的信念</span>
+                <h2 data-i18n="mission_title">使命、愿景与价值观</h2>
+                <p data-i18n="mission_desc">这三者定义了我们是谁，以及我们将走向何方</p>
+            </div>
+            <div class="mission-grid">
+                <div class="mission-card reveal">
+                    <div class="mission-icon">🎯</div>
+                    <h3 data-i18n="mission">我们的使命</h3>
+                    <p data-i18n="mission_text">通过创新的 SaaS 解决方案，让每一家企业都能轻松实现数字化转型，释放数据的真正价值。</p>
+                </div>
+                <div class="mission-card reveal">
+                    <div class="mission-icon">🔭</div>
+                    <h3 data-i18n="vision">我们的愿景</h3>
+                    <p data-i18n="vision_text">成为亚太地区最受信赖的企业数字化服务平台，到 2028 年服务超过 50,000 家企业。</p>
+                </div>
+                <div class="mission-card reveal">
+                    <div class="mission-icon">💎</div>
+                    <h3 data-i18n="values">核心价值观</h3>
+                    <p data-i18n="values_text">客户至上、持续创新、开放协作、追求卓越、正直诚信——这五个原则指导我们每一个决策。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-banner">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-number"><span class="countup" data-target="2018">0</span></div><div class="stat-label" data-i18n="stat_founded">创立年份</div></div>
+                <div class="stat-item"><div class="stat-number"><span class="countup" data-target="150">0</span>+</div><div class="stat-label" data-i18n="stat_team">团队成员</div></div>
+                <div class="stat-item"><div class="stat-number"><span class="countup" data-target="12">0</span></div><div class="stat-label" data-i18n="stat_offices">全球办公室</div></div>
+                <div class="stat-item"><div class="stat-number"><span class="countup" data-target="50">0</span>+</div><div class="stat-label" data-i18n="stat_patents">技术专利</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge" data-i18n="timeline_badge">发展历程</span>
+                <h2 data-i18n="timeline_title">我们的成长故事</h2>
+                <p data-i18n="timeline_desc">从一间小办公室开始，到服务数百家企业</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2018</div>
+                    <h3 data-i18n="tl_2018_title">梦想起航</h3>
+                    <p data-i18n="tl_2018_text">三位创始人在北京中关村的一间共享办公室里，怀着"让商业更简单"的信念，创立了公司。首款产品 MVP 在 3 个月内上线。</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2019</div>
+                    <h3 data-i18n="tl_2019_title">产品验证</h3>
+                    <p data-i18n="tl_2019_text">完成种子轮融资，产品迭代至 2.0 版本，签约首批 30 家企业客户。全年系统可用率达到 99.9%，客户留存率 92%。</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2020</div>
+                    <h3 data-i18n="tl_2020_title">高速增长</h3>
+                    <p data-i18n="tl_2020_text">完成 A 轮融资，团队扩展至 60 人，客户突破 200 家。疫情期间推出远程协作模块，助力企业实现无接触办公转型。</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2022</div>
+                    <h3 data-i18n="tl_2022_title">平台升级</h3>
+                    <p data-i18n="tl_2022_text">完成 B 轮融资，发布 SaaS 3.0 平台，引入 AI 智能分析引擎。在上海、深圳设立分公司，客户覆盖全国 30+ 省市。</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2024</div>
+                    <h3 data-i18n="tl_2024_title">行业领先</h3>
+                    <p data-i18n="tl_2024_text">服务企业突破 500 家，获得行业权威奖项"最佳企业服务 SaaS 平台"。启动国际化战略，新加坡办公室正式运营。</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2026</div>
+                    <h3 data-i18n="tl_2026_title">全新篇章</h3>
+                    <p data-i18n="tl_2026_text">平台 4.0 发布，全面升级为多租户 SaaS 架构。我们正在书写下一个篇章——你的企业愿意加入吗？</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge" data-i18n="team_badge">核心团队</span>
+                <h2 data-i18n="team_title">遇见我们的领导者</h2>
+                <p data-i18n="team_desc">一群来自顶尖科技公司的资深专家</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <div class="team-avatar" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">张</div>
+                    <div class="team-info"><h3 data-i18n="member1_name">张明远</h3><p class="team-role" data-i18n="member1_role">创始人 & CEO</p><p class="team-bio" data-i18n="member1_bio">前阿里巴巴高级技术总监，15年企业服务经验。</p><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-avatar" style="background:linear-gradient(135deg,#ec4899,#db2777);">李</div>
+                    <div class="team-info"><h3 data-i18n="member2_name">李晓琳</h3><p class="team-role" data-i18n="member2_role">联合创始人 & CTO</p><p class="team-bio" data-i18n="member2_bio">前腾讯 T4 专家工程师，开源项目 Star 5000+。</p><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-github"></i></a></div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-avatar" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">王</div>
+                    <div class="team-info"><h3 data-i18n="member3_name">王浩然</h3><p class="team-role" data-i18n="member3_role">首席产品官 CPO</p><p class="team-bio" data-i18n="member3_bio">前字节跳动产品总监，打造过多款千万级用户产品。</p><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-dribbble"></i></a></div></div>
+                </div>
+                <div class="team-card reveal">
+                    <div class="team-avatar" style="background:linear-gradient(135deg,#10b981,#059669);">陈</div>
+                    <div class="team-info"><h3 data-i18n="member4_name">陈思雨</h3><p class="team-role" data-i18n="member4_role">首席运营官 COO</p><p class="team-bio" data-i18n="member4_bio">前美团高级运营总监，擅长规模化增长策略。</p><div class="team-social"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="index.html" class="footer-logo">产品展示</a>
+                    <p class="footer-desc" data-i18n="footer_desc">致力于为企业提供最优质的产品与服务，助力数字化转型。</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_nav">快速导航</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="footer_home">首页</a></li>
+                        <li><a href="about.html" data-i18n="footer_about">关于我们</a></li>
+                        <li><a href="services.html" data-i18n="footer_services">服务详情</a></li>
+                        <li><a href="blog.html" data-i18n="footer_blog">博客</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_contact">联系我们</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_addr">北京市朝阳区某某大厦</span></li>
+                        <li><i class="fas fa-phone"></i> 400-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> contact@example.com</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_subscribe_title">订阅资讯</h4>
+                    <p style="color:#94a3b8;font-size:0.85rem;margin-bottom:8px;" data-i18n="footer_subscribe_desc">获取最新产品动态</p>
+                    <div class="footer-subscribe">
+                        <input type="email" id="footerEmail" placeholder="输入邮箱地址" data-i18n-placeholder="email_placeholder">
+                        <button onclick="openSubscribe()" data-i18n="subscribe_btn">订阅</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 <span data-i18n="site_name">产品展示</span>. <span data-i18n="copyright_text">保留所有权利</span>. | <a href="#">隐私政策</a> | <a href="#">使用条款</a></p>
+            </div>
+        </div>
+    </footer>
+
+    </div><!-- End mainContent -->
+
+    <!-- Chat Widget -->
+    <div class="cs-widget" id="csWidget">
+        <div class="cs-panel" id="csPanel">
+            <div class="cs-panel-header">
+                <h4><i class="fas fa-headset"></i> 在线客服</h4>
+                <button class="cs-panel-close" id="csClose">&times;</button>
+            </div>
+            <div class="cs-messages" id="csMessages">
+                <div class="cs-msg bot">您好！我是智能客服助手，有什么可以帮您的吗？</div>
+            </div>
+            <div class="cs-quick-replies">
+                <button class="cs-qr-btn" onclick="sendCSMsg('产品咨询')">产品咨询</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('价格方案')">价格方案</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('技术支持')">技术支持</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('预约演示')">预约演示</button>
+            </div>
+        </div>
+        <button class="cs-toggle" id="csToggle" aria-label="在线客服">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+    (function() {
+        // Dark Mode
+        const darkToggle = document.getElementById('darkToggle');
+        const darkIcon = darkToggle.querySelector('i');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.classList.add('dark-mode');
+            darkIcon.className = 'fas fa-sun';
+        }
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            darkIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // i18n
+        const i18nData = {
+            zh: {
+                about_hero_title: '关于我们', about_hero_desc: '一支充满激情的团队，致力于用技术驱动商业变革',
+                mission_badge: '我们的信念', mission_title: '使命、愿景与价值观', mission_desc: '这三者定义了我们是谁，以及我们将走向何方',
+                mission: '我们的使命', mission_text: '通过创新的 SaaS 解决方案，让每一家企业都能轻松实现数字化转型，释放数据的真正价值。',
+                vision: '我们的愿景', vision_text: '成为亚太地区最受信赖的企业数字化服务平台，到 2028 年服务超过 50,000 家企业。',
+                values: '核心价值观', values_text: '客户至上、持续创新、开放协作、追求卓越、正直诚信——这五个原则指导我们每一个决策。',
+                timeline_badge: '发展历程', timeline_title: '我们的成长故事', timeline_desc: '从一间小办公室开始，到服务数百家企业',
+                tl_2018_title: '梦想起航', tl_2018_text: '三位创始人在北京中关村的一间共享办公室里，怀着"让商业更简单"的信念，创立了公司。首款产品 MVP 在 3 个月内上线。',
+                tl_2019_title: '产品验证', tl_2019_text: '完成种子轮融资，产品迭代至 2.0 版本，签约首批 30 家企业客户。全年系统可用率达到 99.9%，客户留存率 92%。',
+                tl_2020_title: '高速增长', tl_2020_text: '完成 A 轮融资，团队扩展至 60 人，客户突破 200 家。疫情期间推出远程协作模块，助力企业实现无接触办公转型。',
+                tl_2022_title: '平台升级', tl_2022_text: '完成 B 轮融资，发布 SaaS 3.0 平台，引入 AI 智能分析引擎。在上海、深圳设立分公司，客户覆盖全国 30+ 省市。',
+                tl_2024_title: '行业领先', tl_2024_text: '服务企业突破 500 家，获得行业权威奖项"最佳企业服务 SaaS 平台"。启动国际化战略，新加坡办公室正式运营。',
+                tl_2026_title: '全新篇章', tl_2026_text: '平台 4.0 发布，全面升级为多租户 SaaS 架构。我们正在书写下一个篇章——你的企业愿意加入吗？',
+                team_badge: '核心团队', team_title: '遇见我们的领导者', team_desc: '一群来自顶尖科技公司的资深专家',
+                member1_name: '张明远', member1_role: '创始人 & CEO', member1_bio: '前阿里巴巴高级技术总监，15年企业服务经验。',
+                member2_name: '李晓琳', member2_role: '联合创始人 & CTO', member2_bio: '前腾讯 T4 专家工程师，开源项目 Star 5000+。',
+                member3_name: '王浩然', member3_role: '首席产品官 CPO', member3_bio: '前字节跳动产品总监，打造过多款千万级用户产品。',
+                member4_name: '陈思雨', member4_role: '首席运营官 COO', member4_bio: '前美团高级运营总监，擅长规模化增长策略。',
+                stat_founded: '创立年份', stat_team: '团队成员', stat_offices: '全球办公室', stat_patents: '技术专利',
+                footer_nav: '快速导航', footer_home: '首页', footer_about: '关于我们', footer_services: '服务详情', footer_blog: '博客',
+                footer_contact: '联系我们', footer_addr: '北京市朝阳区某某大厦',
+                footer_subscribe_title: '订阅资讯', footer_subscribe_desc: '获取最新产品动态',
+                subscribe_btn: '订阅', email_placeholder: '输入邮箱地址',
+                site_name: '产品展示', copyright_text: '保留所有权利',
+                footer_desc: '致力于为企业提供最优质的产品与服务，助力数字化转型。',
+            },
+            en: {
+                about_hero_title: 'About Us', about_hero_desc: 'A passionate team driving business transformation through technology',
+                mission_badge: 'Our Beliefs', mission_title: 'Mission, Vision & Values', mission_desc: 'These three define who we are and where we are headed',
+                mission: 'Our Mission', mission_text: 'Through innovative SaaS solutions, empower every enterprise to easily achieve digital transformation and unlock the true value of data.',
+                vision: 'Our Vision', vision_text: 'Become the most trusted enterprise digital service platform in Asia-Pacific, serving over 50,000 enterprises by 2028.',
+                values: 'Core Values', values_text: 'Customer First, Continuous Innovation, Open Collaboration, Pursuit of Excellence, Integrity — these five principles guide every decision we make.',
+                timeline_badge: 'Milestones', timeline_title: 'Our Growth Story', timeline_desc: 'From a small office to serving hundreds of enterprises',
+                tl_2018_title: 'Dream Begins', tl_2018_text: 'Three founders started the company in a co-working space in Beijing Zhongguancun with the belief of "making business simpler". The first product MVP launched within 3 months.',
+                tl_2019_title: 'Product Validation', tl_2019_text: 'Completed seed round funding, product iterated to v2.0, signed the first 30 enterprise clients. Annual system availability reached 99.9%, customer retention rate 92%.',
+                tl_2020_title: 'Rapid Growth', tl_2020_text: 'Completed Series A funding, team expanded to 60, clients exceeded 200. Launched remote collaboration module during the pandemic.',
+                tl_2022_title: 'Platform Upgrade', tl_2022_text: 'Completed Series B funding, launched SaaS 3.0 platform with AI intelligence engine. Opened offices in Shanghai and Shenzhen.',
+                tl_2024_title: 'Industry Leader', tl_2024_text: 'Served over 500 enterprises, won "Best Enterprise Service SaaS Platform" award. Started international expansion with Singapore office.',
+                tl_2026_title: 'New Chapter', tl_2026_text: 'Platform 4.0 launched with full multi-tenant SaaS architecture. We are writing the next chapter — will your enterprise join us?',
+                team_badge: 'Core Team', team_title: 'Meet Our Leaders', team_desc: 'Senior experts from top tech companies',
+                member1_name: 'Zhang Mingyuan', member1_role: 'Founder & CEO', member1_bio: 'Former Alibaba Senior Tech Director, 15 years of enterprise service experience.',
+                member2_name: 'Li Xiaolin', member2_role: 'Co-founder & CTO', member2_bio: 'Former Tencent T4 Expert Engineer, open source project with 5000+ stars.',
+                member3_name: 'Wang Haoran', member3_role: 'Chief Product Officer', member3_bio: 'Former ByteDance Product Director, built multiple products with 10M+ users.',
+                member4_name: 'Chen Siyu', member4_role: 'Chief Operating Officer', member4_bio: 'Former Meituan Senior Operations Director, expert in scaling growth strategies.',
+                stat_founded: 'Founded', stat_team: 'Team Members', stat_offices: 'Global Offices', stat_patents: 'Tech Patents',
+                footer_nav: 'Quick Links', footer_home: 'Home', footer_about: 'About Us', footer_services: 'Services', footer_blog: 'Blog',
+                footer_contact: 'Contact Us', footer_addr: 'Chaoyang District, Beijing',
+                footer_subscribe_title: 'Subscribe', footer_subscribe_desc: 'Get latest updates',
+                subscribe_btn: 'Subscribe', email_placeholder: 'Enter email',
+                site_name: 'Product Showcase', copyright_text: 'All Rights Reserved',
+                footer_desc: 'Committed to providing the best products and services for enterprises.',
+            }
+        };
+        let currentLang = localStorage.getItem('lang') || 'zh';
+        function applyLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中';
+            const data = i18nData[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (data[key]) el.textContent = data[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (data[key]) el.placeholder = data[key];
+            });
+        }
+        document.getElementById('langToggle').addEventListener('click', () => applyLang(currentLang === 'zh' ? 'en' : 'zh'));
+        applyLang(currentLang);
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.addEventListener('click', (e) => { if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) navLinks.classList.remove('active'); });
+
+        // Navbar Scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 60));
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => backToTop.classList.toggle('visible', window.scrollY > 600));
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Count Up
+        document.querySelectorAll('.countup').forEach(el => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(el.dataset.target);
+                        let current = 0;
+                        const step = target / 120;
+                        const update = () => { current += step; if (current >= target) { el.textContent = target; return; } el.textContent = Math.floor(current); requestAnimationFrame(update); };
+                        update();
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.3 });
+            observer.observe(el);
+        });
+
+        // Chat - Enhanced
+        const csToggle = document.getElementById('csToggle');
+        const csPanel = document.getElementById('csPanel');
+        const csClose = document.getElementById('csClose');
+        csToggle.addEventListener('click', () => csPanel.classList.toggle('open'));
+        csClose.addEventListener('click', () => csPanel.classList.remove('open'));
+        window.sendCSMsg = function(msg) {
+            const csMessages = document.getElementById('csMessages');
+            csMessages.innerHTML += `<div class="cs-msg user">${msg}</div>`;
+            const responses = {
+                '产品咨询': '我们的核心产品包括 SaaS 平台、AI 智能分析和安全合规解决方案。想了解哪方面的详情呢？',
+                '价格方案': '我们提供灵活的定价方案，从基础版到企业版，满足不同规模企业的需求。基础版每月 299 元起。',
+                '技术支持': '我们提供 7x24 小时技术支持，响应时间不超过 30 分钟。您可以直接拨打 400-888-8888。',
+                '预约演示': '好的！请留下您的联系方式，我们的顾问会在 2 小时内与您联系安排演示。'
+            };
+            setTimeout(() => {
+                const resp = responses[msg] || '感谢您的咨询，我会尽快为您解答！';
+                csMessages.innerHTML += `<div class="cs-msg bot">${resp}</div>`;
+                csMessages.scrollTop = csMessages.scrollHeight;
+            }, 400);
+            csMessages.scrollTop = csMessages.scrollHeight;
+        };
+
+        // Search
+        window.openSearch = function() { document.getElementById('searchOverlay').classList.add('open'); document.getElementById('searchInput').focus(); };
+        window.closeSearch = function() { document.getElementById('searchOverlay').classList.remove('open'); document.getElementById('searchResults').innerHTML = ''; document.getElementById('searchInput').value = ''; };
+        document.getElementById('searchOverlay').addEventListener('click', function(e) { if (e.target === this) closeSearch(); });
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const q = this.value.trim().toLowerCase();
+            const results = document.getElementById('searchResults');
+            if (!q) { results.innerHTML = ''; return; }
+            const pages = [{title:'首页',url:'index.html',content:'专业服务解决方案 产品特点 客户案例 价格方案 联系我们'}];
+            const filtered = pages.filter(p => p.title.includes(q) || p.content.includes(q));
+            results.innerHTML = filtered.length ? filtered.map(p => `<a href="${p.url}" class="search-result-item"><span class="highlight">${p.title}</span></a>`).join('') : '<div class="no-results">未找到相关内容</div>';
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+        // Subscribe
+        window.openSubscribe = function() { document.getElementById('subscribeModal').classList.add('open'); };
+        window.closeSubscribe = function() { document.getElementById('subscribeModal').classList.remove('open'); };
+        document.getElementById('subscribeModal').addEventListener('click', function(e) { if (e.target === this) closeSubscribe(); });
+        window.submitSubscribe = function() {
+            const email = document.getElementById('subscribeEmail').value.trim();
+            const msg = document.getElementById('subscribeMsg');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = 'var(--danger)'; msg.textContent = '请输入有效的邮箱地址'; return; }
+            msg.style.color = 'var(--success)'; msg.textContent = '🎉 订阅成功！感谢您的关注。';
+            setTimeout(closeSubscribe, 2000);
+        };
+
+        // Ripple effect on buttons
+        document.querySelectorAll('.cta-button, .icon-btn').forEach(btn => {
+            btn.classList.add('ripple');
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple-effect';
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Cookie Consent
+        const cookieBanner = document.getElementById('cookieBanner');
+        window.acceptCookies = function() { localStorage.setItem('cookiesAccepted', 'true'); cookieBanner.classList.remove('show'); };
+        window.declineCookies = function() { localStorage.setItem('cookiesAccepted', 'false'); cookieBanner.classList.remove('show'); };
+        if (!localStorage.getItem('cookiesAccepted')) { setTimeout(() => cookieBanner.classList.add('show'), 500); }
+
+        // Skeleton & Main Content
+        setTimeout(() => {
+            document.getElementById('skeletonScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.body.style.opacity = '1';
+        }, 500);
+
+        // Card Tilt
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateZ(5px)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateZ(0)'; });
+        });
+
+        // Page transition
+        const ptOverlay = document.getElementById('pageTransition');
+        document.querySelectorAll('a:not([target]):not([href^="#"]):not([onclick])').forEach(link => {
+            if (link.href && link.href.includes(window.location.hostname) && link.href.endsWith('.html')) {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    e.preventDefault();
+                    ptOverlay.classList.add('active');
+                    setTimeout(() => { window.location.href = this.href; }, 400);
+                });
+            }
+        });
+        window.addEventListener('pageshow', () => { ptOverlay.classList.remove('active'); });
+        document.body.style.opacity = '1';
+    })();
+    </script>
+</body>
+</html>

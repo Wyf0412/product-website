@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云原生架构下的微服务最佳实践 | 专业服务解决方案</title>
+    <meta name="description" content="在 Kubernetes 和 Docker 成为标准配置的今天，如何设计可扩展、高可用的微服务架构？">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1; --primary-dark: #4f46e5; --primary-light: #a5b4fc;
+            --secondary: #ec4899; --secondary-light: #f9a8d4; --accent: #06b6d4;
+            --light: #f8fafc; --dark: #0f172a; --dark-2: #1e293b;
+            --gray: #64748b; --gray-light: #94a3b8; --light-gray: #e2e8f0;
+            --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+            --border-radius: 16px; --border-radius-sm: 10px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px -8px rgba(0,0,0,0.12); --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.18);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body.dark-mode {
+            --light: #0f172a; --dark: #f1f5f9; --dark-2: #e2e8f0;
+            --gray: #94a3b8; --gray-light: #64748b; --light-gray: #334155;
+            background-color: #020617; color: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.8; color: var(--dark); background-color: var(--light);
+            transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--light); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gray); }
+        ::selection { background: rgba(99,102,241,0.25); color: var(--primary-dark); }
+        body.dark-mode ::selection { background: rgba(165,180,252,0.3); color: #c7d2fe; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Navbar */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(0,0,0,0.04); transition: var(--transition);
+        }
+        body.dark-mode header { background-color: rgba(15,23,42,0.9); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        header.scrolled { box-shadow: var(--shadow); background-color: rgba(255,255,255,0.95); }
+        body.dark-mode header.scrolled { background-color: rgba(15,23,42,0.95); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; transition: padding 0.3s ease; }
+        header.scrolled .navbar { padding: 10px 0; }
+        .logo { font-size: 26px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.95rem; transition: var(--transition-fast); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 2px; transition: width 0.3s ease; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        body.dark-mode .nav-links a { color: #e2e8f0; }
+        .nav-actions { display: flex; gap: 8px; align-items: center; }
+        .icon-btn {
+            background: none; border: 2px solid var(--light-gray); border-radius: 50%;
+            width: 38px; height: 38px; cursor: pointer; font-size: 0.95rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition); color: var(--dark);
+        }
+        .icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: scale(1.05); }
+        body.dark-mode .icon-btn { color: #e2e8f0; border-color: #334155; }
+        .lang-btn { width: auto; border-radius: 20px; padding: 0 12px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 24px; color: var(--dark); cursor: pointer; }
+        body.dark-mode .mobile-menu-btn { color: #e2e8f0; }
+
+        /* Post Hero */
+        .post-hero {
+            padding: 60px 0 40px; max-width: 800px; margin: 0 auto;
+        }
+        .post-category {
+            display: inline-block; background: rgba(99,102,241,0.1); color: var(--primary);
+            padding: 6px 18px; border-radius: 50px; font-weight: 600; font-size: 0.85rem;
+            margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .post-title {
+            font-size: 2.8rem; font-weight: 900; margin-bottom: 20px; line-height: 1.3;
+            letter-spacing: -1px;
+        }
+        .post-meta {
+            display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+            color: var(--gray); font-size: 0.9rem; margin-bottom: 30px;
+            padding-bottom: 30px; border-bottom: 1px solid var(--light-gray);
+        }
+        .post-meta i { color: var(--primary); margin-right: 4px; }
+        .post-meta .avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 0.9rem;
+        }
+        .post-featured-image {
+            width: 100%; aspect-ratio: 21/9; border-radius: var(--border-radius);
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 30%, #4338ca 60%, #6366f1 100%);
+            margin-bottom: 40px; position: relative; overflow: hidden;
+        }
+        .post-featured-image::after {
+            content: '🚀'; position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); font-size: 5rem;
+        }
+
+        /* Post Content */
+        .post-body {
+            max-width: 800px; margin: 0 auto;
+            font-size: 1.05rem; line-height: 1.9; color: var(--dark-2);
+        }
+        .post-body h2 {
+            font-size: 1.8rem; font-weight: 800; margin: 48px 0 20px; color: var(--dark);
+        }
+        .post-body h3 {
+            font-size: 1.3rem; font-weight: 700; margin: 32px 0 14px; color: var(--dark);
+        }
+        .post-body p { margin-bottom: 20px; }
+        .post-body blockquote {
+            border-left: 4px solid var(--primary); padding: 20px 28px;
+            margin: 30px 0; background: rgba(99,102,241,0.04); border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+            font-style: italic; color: var(--gray);
+        }
+        .post-body code {
+            background: rgba(99,102,241,0.08); padding: 2px 8px; border-radius: 4px;
+            font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9rem;
+        }
+        .post-body pre {
+            background: #1e1b4b; color: #e2e8f0; padding: 24px; border-radius: var(--border-radius-sm);
+            overflow-x: auto; margin: 24px 0; font-size: 0.9rem; line-height: 1.6;
+        }
+        .post-body ul, .post-body ol { margin: 16px 0 24px 24px; }
+        .post-body li { margin-bottom: 8px; }
+        body.dark-mode .post-body { color: #cbd5e1; }
+        body.dark-mode .post-body h2, body.dark-mode .post-body h3 { color: #f1f5f9; }
+        body.dark-mode .post-body blockquote { background: rgba(99,102,241,0.06); }
+        body.dark-mode .post-body code { background: rgba(99,102,241,0.12); }
+
+        /* Share Buttons */
+        .share-section {
+            max-width: 800px; margin: 50px auto 0; padding-top: 30px;
+            border-top: 1px solid var(--light-gray);
+        }
+        .share-title { font-weight: 700; margin-bottom: 14px; font-size: 1rem; }
+        .share-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        .share-btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+            border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.85rem;
+            transition: var(--transition-fast); border: 1px solid transparent;
+        }
+        .share-btn.twitter { background: #1da1f2; color: white; }
+        .share-btn.linkedin { background: #0a66c2; color: white; }
+        .share-btn.facebook { background: #1877f2; color: white; }
+        .share-btn.copy { background: var(--light); border-color: var(--light-gray); color: var(--dark); }
+        .share-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        body.dark-mode .share-btn.copy { background: #1e293b; color: #e2e8f0; }
+
+        /* Author Box */
+        .author-box {
+            max-width: 800px; margin: 40px auto 0; padding: 30px;
+            background: white; border-radius: var(--border-radius);
+            display: flex; gap: 24px; align-items: flex-start;
+            box-shadow: var(--shadow-sm); border: 1px solid transparent;
+        }
+        .author-box:hover { border-color: rgba(99,102,241,0.1); }
+        .author-avatar {
+            width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: 1.5rem;
+        }
+        .author-info h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+        .author-info p { color: var(--gray); font-size: 0.9rem; }
+        body.dark-mode .author-box { background: #1e293b; }
+        body.dark-mode .author-info p { color: #94a3b8; }
+
+        /* Related Posts */
+        .related-posts { max-width: 800px; margin: 80px auto 60px; }
+        .related-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 28px; }
+        .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .related-card {
+            background: white; border-radius: var(--border-radius); overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer;
+            border: 1px solid transparent; text-decoration: none; color: inherit; display: block;
+        }
+        .related-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: rgba(99,102,241,0.1); }
+        .related-card-image { width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, #a5b4fc, #f9a8d4); }
+        .related-card-content { padding: 20px; }
+        .related-card-content h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+        .related-card-content .date { color: var(--gray); font-size: 0.8rem; }
+        body.dark-mode .related-card { background: #1e293b; }
+        body.dark-mode .related-card-content .date { color: #94a3b8; }
+
+        /* Footer */
+        footer { background-color: #0f172a; color: #e2e8f0; padding: 70px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+        .footer-logo { font-size: 28px; font-weight: 800; color: white; margin-bottom: 18px; display: block; text-decoration: none; }
+        .footer-desc { color: #94a3b8; font-size: 0.95rem; max-width: 320px; }
+        .social-links { display: flex; gap: 12px; margin-top: 24px; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; background-color: rgba(255,255,255,0.08); border-radius: 12px; color: #cbd5e1; text-decoration: none; transition: var(--transition); font-size: 1.1rem; }
+        .social-links a:hover { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; transform: translateY(-3px); }
+        .footer-links h4 { font-size: 1.1rem; margin-bottom: 22px; font-weight: 700; color: white; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: var(--transition-fast); font-size: 0.9rem; }
+        .footer-links a:hover { color: white; padding-left: 4px; }
+        .footer-subscribe { display: flex; gap: 8px; margin-top: 16px; }
+        .footer-subscribe input { flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: white; font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .footer-subscribe input::placeholder { color: #64748b; }
+        .footer-subscribe button { padding: 10px 16px; border-radius: 8px; border: none; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-weight: 600; cursor: pointer; transition: var(--transition-fast); white-space: nowrap; font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .footer-subscribe button:hover { box-shadow: 0 4px 12px rgba(99,102,241,0.4); }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08); color: #64748b; font-size: 0.85rem; }
+        .copyright a { color: #94a3b8; text-decoration: none; }
+        .copyright a:hover { color: white; }
+
+        /* Enhanced Chat Widget */
+        .cs-widget { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+        .cs-toggle {
+            width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; font-size: 1.4rem; box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+            transition: var(--transition); display: flex; align-items: center; justify-content: center;
+        }
+        .cs-toggle:hover { transform: scale(1.08); }
+        .cs-panel {
+            position: absolute; bottom: 70px; right: 0; width: 340px; background: white;
+            border-radius: var(--border-radius); box-shadow: var(--shadow-xl); overflow: hidden;
+            display: none; flex-direction: column; max-height: 450px;
+        }
+        .cs-panel.open { display: flex; animation: fadeInUp 0.3s ease; }
+        .cs-panel-header {
+            padding: 16px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; display: flex; justify-content: space-between; align-items: center;
+        }
+        .cs-panel-header h4 { font-size: 0.95rem; font-weight: 600; margin: 0; }
+        .cs-panel-close { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; }
+        .cs-messages { padding: 16px; flex: 1; overflow-y: auto; max-height: 280px; display: flex; flex-direction: column; gap: 12px; }
+        .cs-msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; animation: fadeInUp 0.3s ease; }
+        .cs-msg.bot { background: #f1f5f9; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .cs-msg.user { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .cs-quick-replies { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--light-gray); }
+        .cs-qr-btn {
+            padding: 8px 12px; border-radius: 8px; border: 1px solid var(--light-gray); background: white;
+            font-size: 0.8rem; cursor: pointer; transition: var(--transition-fast); color: var(--dark);
+        }
+        .cs-qr-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+        body.dark-mode .cs-panel { background: #0f172a; }
+        body.dark-mode .cs-msg.bot { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .cs-qr-btn { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+        body.dark-mode .cs-qr-btn:hover { background: #2d3748; border-color: var(--primary); }
+
+        /* Cookie Banner */
+        .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,41,59,0.97); backdrop-filter: blur(12px); z-index: 5000; padding: 16px 0; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); border-top: 1px solid rgba(255,255,255,0.08); }
+        .cookie-banner.show { transform: translateY(0); }
+        .cookie-content { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+        .cookie-text { color: #cbd5e1; font-size: 0.9rem; flex: 1; min-width: 280px; }
+        .cookie-text a { color: #a5b4fc; text-decoration: underline; }
+        .cookie-buttons { display: flex; gap: 10px; flex-shrink: 0; }
+        .cookie-btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.85rem; transition: var(--transition-fast); font-family: 'Inter', sans-serif; }
+        .cookie-accept { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .cookie-accept:hover { box-shadow: 0 4px 15px rgba(99,102,241,0.4); }
+        .cookie-decline { background: rgba(255,255,255,0.1); color: #94a3b8; }
+        .cookie-decline:hover { background: rgba(255,255,255,0.18); color: #e2e8f0; }
+
+        /* Page Transition */
+        .page-transition { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, var(--primary), var(--secondary)); pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+        .page-transition.active { opacity: 1; }
+
+        /* Tilt */
+        .tilt-card { transition: transform 0.15s ease-out, box-shadow 0.3s ease; }
+
+        /* Floating Shapes */
+        .floating-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .floating-shape { position: absolute; animation: floatShape 8s ease-in-out infinite; }
+        .shape-1 { top: 15%; left: 8%; width: 60px; animation-delay: 0s; }
+        .shape-2 { top: 60%; right: 10%; width: 80px; animation-delay: 2s; }
+        .shape-3 { bottom: 20%; left: 20%; width: 50px; animation-delay: 4s; }
+        .shape-4 { top: 30%; right: 25%; width: 70px; animation-delay: 6s; }
+        @keyframes floatShape { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-25px) rotate(8deg); } }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 100px; width: 48px; height: 48px;
+            border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; border: none; cursor: pointer; font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.4); z-index: 999;
+            opacity: 0; visibility: hidden; transform: translateY(20px); transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+
+        /* Subscribe Modal */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: white; border-radius: var(--border-radius); padding: 36px; max-width: 440px; width: 90%; text-align: center; position: relative; animation: fadeInUp 0.4s ease; }
+        body.dark-mode .modal-box { background: #1e293b; }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--gray); }
+        .modal-box h3 { font-size: 1.5rem; margin-bottom: 8px; }
+        .modal-box p { color: var(--gray); margin-bottom: 24px; font-size: 0.9rem; }
+        .modal-box .form-control { margin-bottom: 16px; }
+        .modal-box .cta-button { width: 100%; justify-content: center; }
+
+        /* Search Modal */
+        .search-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 3000; display: none; align-items: flex-start; justify-content: center; padding-top: 120px; backdrop-filter: blur(6px); }
+        .search-overlay.open { display: flex; }
+        .search-box { background: white; border-radius: var(--border-radius); padding: 24px; width: 90%; max-width: 600px; box-shadow: var(--shadow-xl); animation: fadeInUp 0.3s ease; }
+        body.dark-mode .search-box { background: #1e293b; }
+        .search-input-wrap { display: flex; gap: 12px; }
+        .search-input-wrap input { flex: 1; padding: 14px 18px; border-radius: 12px; border: 2px solid var(--light-gray); font-size: 1rem; font-family: 'Inter', sans-serif; transition: var(--transition-fast); }
+        .search-input-wrap input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
+        body.dark-mode .search-input-wrap input { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+        .search-results { margin-top: 16px; max-height: 300px; overflow-y: auto; }
+        .search-result-item { padding: 12px; border-radius: 8px; cursor: pointer; transition: var(--transition-fast); text-decoration: none; color: var(--dark); display: block; }
+        .search-result-item:hover { background: rgba(99,102,241,0.05); }
+        body.dark-mode .search-result-item { color: #e2e8f0; }
+        body.dark-mode .search-result-item:hover { background: rgba(99,102,241,0.1); }
+        .search-result-item .highlight { color: var(--primary); font-weight: 600; }
+        .no-results { text-align: center; color: var(--gray); padding: 20px; }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Ripple */
+        .ripple { position: relative; overflow: hidden; }
+        .ripple-effect { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4); transform: scale(0); animation: rippleAnim 0.6s ease-out forwards; pointer-events: none; }
+        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background-color: rgba(255,255,255,0.98); backdrop-filter: blur(20px); flex-direction: column; padding: 24px; box-shadow: var(--shadow-lg); gap: 16px; border-bottom: 1px solid var(--light-gray); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .post-title { font-size: 2rem; }
+            .post-body { font-size: 0.95rem; }
+            .related-grid { grid-template-columns: 1fr; }
+            .author-box { flex-direction: column; align-items: center; text-align: center; }
+            .footer-content { grid-template-columns: 1fr; gap: 30px; }
+            .chat-popup { width: 300px; right: -10px; }
+            .back-to-top { right: 90px; }
+        }
+        @media (max-width: 480px) {
+            .post-title { font-size: 1.6rem; }
+            .share-buttons { flex-direction: column; }
+            .chat-popup { width: 280px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="container">
+            <div class="cookie-content">
+                <div class="cookie-text">本网站使用 Cookie 以提升您的浏览体验、分析网站流量并提供个性化内容。继续使用即表示您同意我们的 <a href="#">隐私政策</a>。</div>
+                <div class="cookie-buttons">
+                    <button class="cookie-btn cookie-decline" onclick="declineCookies()">拒绝</button>
+                    <button class="cookie-btn cookie-accept" onclick="acceptCookies()">接受全部</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <div class="search-input-wrap">
+                <input type="text" id="searchInput" placeholder="搜索页面内容..." autofocus>
+                <button class="icon-btn" onclick="closeSearch()" aria-label="关闭"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Subscribe Modal -->
+    <div class="modal-overlay" id="subscribeModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeSubscribe()"><i class="fas fa-times"></i></button>
+            <div style="font-size:3rem;margin-bottom:12px;">📬</div>
+            <h3>订阅我们的资讯</h3>
+            <p>获取最新产品动态和行业洞察，每周一封精选邮件</p>
+            <input type="email" class="form-control" id="subscribeEmail" placeholder="请输入您的邮箱" style="padding:14px;border-radius:10px;border:2px solid var(--light-gray);width:100%;font-family:'Inter',sans-serif;">
+            <button class="cta-button" onclick="submitSubscribe()" style="margin-top:12px;width:100%;justify-content:center;">立即订阅</button>
+            <div id="subscribeMsg" style="margin-top:12px;font-size:0.85rem;"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="page-transition" id="pageTransition"></div>
+    <div id="skeletonScreen">
+        <div class="skeleton" style="padding:80px 0;text-align:center;">
+            <div class="skeleton" style="height:50px;width:60%;margin:0 auto 24px;border-radius:12px;"></div>
+            <div class="skeleton" style="height:18px;width:40%;margin:0 auto;"></div>
+        </div>
+    </div>
+    <div id="mainContent" style="display:none;">
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">产品展示</a>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">首页</a>
+                    <a href="about.html">关于我们</a>
+                    <a href="services.html">服务详情</a>
+                    <a href="blog.html" class="active">博客</a>
+                    <a href="index.html#contact">联系我们</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="icon-btn" onclick="openSearch()" aria-label="搜索" title="搜索"><i class="fas fa-search"></i></button>
+                    <button class="icon-btn lang-btn" id="langToggle" title="Switch to English">EN</button>
+                    <button class="icon-btn" id="darkToggle" title="切换暗色模式" aria-label="切换暗色模式"><i class="fas fa-moon"></i></button>
+                    <button class="mobile-menu-btn" id="menuBtn" aria-label="菜单"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Article -->
+    <div class="container">
+        <div class="floating-shapes">
+            <svg class="floating-shape shape-1" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="28" fill="var(--primary)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-2" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="70" height="70" rx="16" fill="var(--secondary)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-3" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><polygon points="25,3 47,47 3,47" fill="var(--accent)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-4" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="50" height="50" rx="10" fill="var(--warning)" opacity="0.3" transform="rotate(45 35 35)"/></svg>
+        </div>
+        <article class="post-hero reveal">
+            <span class="post-category" data-i18n="cat">技术</span>
+            <h1 class="post-title" data-i18n="title">云原生架构下的微服务最佳实践</h1>
+            <div class="post-meta">
+                <div class="avatar">张</div>
+                <span><i class="far fa-user"></i> <span data-i18n="author">张明远</span></span>
+                <span><i class="far fa-calendar"></i> <span data-i18n="date">2024-05-20</span></span>
+                <span><i class="far fa-clock"></i> <span data-i18n="read_time">阅读时间 8 分钟</span></span>
+                <span><i class="far fa-eye"></i> <span data-i18n="views">1,234 次阅读</span></span>
+            </div>
+        </article>
+
+        <div class="post-featured-image"></div>
+
+        <div class="post-body reveal">
+            <p data-i18n="p1">随着云计算技术的不断成熟，微服务架构已经成为现代应用开发的主流选择。Kubernetes 和 Docker 作为容器编排和容器化的事实标准，为微服务架构的落地提供了坚实的基础设施支持。然而，在实际项目中，如何设计出真正可扩展、高可用的微服务架构，仍然面临诸多挑战。</p>
+
+            <h2 data-i18n="h2_1">1. 微服务架构的核心原则</h2>
+            <p data-i18n="p2">在设计微服务架构时，我们首先需要明确几个核心原则：单一职责、自治性、可观测性、容错机制和数据一致性。这些原则不是孤立的，而是相互关联、互相支撑的完整体系。</p>
+
+            <blockquote data-i18n="quote">"微服务的本质不是简单的服务拆分，而是通过业务边界的清晰划分，实现团队的自治和系统的弹性扩展。" —— Martin Fowler</blockquote>
+
+            <h3 data-i18n="h3_1">服务粒度的合理划分</h3>
+            <p data-i18n="p3">服务粒度过细会导致运维复杂度和网络开销激增；粒度过粗则无法体现微服务的灵活性优势。实践中，我们建议以业务领域为单位进行划分，遵循 Domain-Driven Design（DDD）的有界上下文原则。</p>
+
+            <h2 data-i18n="h2_2">2. Kubernetes 上的部署架构</h2>
+            <p data-i18n="p4">Kubernetes 提供了 Deployment、Service、Ingress、ConfigMap、Secret 等丰富的资源抽象，让我们可以以声明式的方式管理微服务应用。以下是我们在多个项目中验证过的部署架构：</p>
+
+            <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    spec:
+      containers:
+      - name: user-service
+        image: registry.example.com/user-service:latest
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"</code></pre>
+
+            <h2 data-i18n="h2_3">3. 服务间通信与治理</h2>
+            <p data-i18n="p5">在微服务架构中，服务间的通信方式至关重要。我们推荐采用 Service Mesh（如 Istio）来实现流量管理、负载均衡、熔断降级、链路追踪等能力，避免在业务代码中耦合这些基础设施能力。</p>
+
+            <h3 data-i18n="h3_2">API 网关的选型与实践</h3>
+            <p data-i18n="p6">API 网关作为微服务架构的统一入口，承担着路由转发、认证授权、限流熔断、日志监控等多重职责。在实际项目中，我们根据不同的业务场景选择了合适的网关方案。</p>
+
+            <h2 data-i18n="h2_4">4. 数据一致性保障</h2>
+            <p data-i18n="p7">微服务架构下，每个服务通常拥有独立的数据库，这带来了数据一致性的挑战。Saga 模式和事件溯源（Event Sourcing）是两种常用的解决方案。</p>
+
+            <ul>
+                <li data-i18n="li_1"><strong>编排式 Saga</strong>：由中心协调器控制整个事务流程</li>
+                <li data-i18n="li_2"><strong>编排式 Saga</strong>：各服务通过事件驱动自主完成事务</li>
+                <li data-i18n="li_3"><strong>事件溯源</strong>：通过事件日志重建系统状态，保证数据一致性</li>
+                <li data-i18n="li_4"><strong>CQRS</strong>：读写分离，分别优化查询和命令操作</li>
+            </ul>
+
+            <h2 data-i18n="h2_5">5. 可观测性建设</h2>
+            <p data-i18n="p8">可观测性（Observability）是微服务运维的基石。通过 Metrics（指标）、Logging（日志）和 Tracing（链路追踪）三大支柱，我们可以全面了解系统的运行状态。</p>
+
+            <p data-i18n="p9">在实际项目中，我们推荐使用 Prometheus + Grafana 搭建监控体系，ELK 或 Loki 进行日志管理，Jaeger 或 Zipkin 实现分布式链路追踪。</p>
+
+            <h2 data-i18n="h2_6">6. 总结与展望</h2>
+            <p data-i18n="p10">微服务架构不是银弹，它适用于具有复杂业务场景、需要快速迭代的大型系统。对于功能简单、用户量有限的系统，单体架构往往更为经济高效。关键在于根据业务发展的阶段和团队的实际情况，做出最合适的技术选型。</p>
+        </div>
+
+        <!-- Share Buttons -->
+        <div class="share-section reveal">
+            <div class="share-title" data-i18n="share_title">分享这篇文章</div>
+            <div class="share-buttons">
+                <a href="#" class="share-btn twitter"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="#" class="share-btn copy" onclick="copyLink()"><i class="fas fa-link"></i> <span data-i18n="copy_link">复制链接</span></a>
+            </div>
+        </div>
+
+        <!-- Author Box -->
+        <div class="author-box reveal">
+            <div class="author-avatar">张</div>
+            <div class="author-info">
+                <h4 data-i18n="author_name">张明远</h4>
+                <p data-i18n="author_bio">资深架构师，十年以上后端开发经验，专注于云原生、微服务架构设计与实践。GitHub: @zhangmy</p>
+            </div>
+        </div>
+
+        <!-- Related Posts -->
+        <section class="related-posts reveal">
+            <h2 class="related-title" data-i18n="related_title">相关文章推荐</h2>
+            <div class="related-grid">
+                <a href="blog-post.html" class="related-card">
+                    <div class="related-card-image" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);"></div>
+                    <div class="related-card-content">
+                        <h4 data-i18n="related1">大语言模型在企业级应用中的落地挑战</h4>
+                        <div class="date" data-i18n="related1_date">2024-05-15</div>
+                    </div>
+                </a>
+                <a href="blog-post.html" class="related-card">
+                    <div class="related-card-image" style="background:linear-gradient(135deg,#10b981,#6366f1);"></div>
+                    <div class="related-card-content">
+                        <h4 data-i18n="related2">React 18 与 Next.js 14 性能优化实战</h4>
+                        <div class="date" data-i18n="related2_date">2024-04-28</div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="index.html" class="footer-logo">产品展示</a>
+                    <p class="footer-desc" data-i18n="footer_desc">致力于为企业提供最优质的产品与服务，助力数字化转型。</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_nav">快速导航</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="footer_home">首页</a></li>
+                        <li><a href="about.html" data-i18n="footer_about">关于我们</a></li>
+                        <li><a href="services.html" data-i18n="footer_services">服务详情</a></li>
+                        <li><a href="blog.html" data-i18n="footer_blog">博客</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_contact">联系我们</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_addr">北京市朝阳区某某大厦</span></li>
+                        <li><i class="fas fa-phone"></i> 400-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> contact@example.com</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_subscribe_title">订阅资讯</h4>
+                    <p style="color:#94a3b8;font-size:0.85rem;margin-bottom:8px;" data-i18n="footer_subscribe_desc">获取最新产品动态</p>
+                    <div class="footer-subscribe">
+                        <input type="email" id="footerEmail" placeholder="输入邮箱地址" data-i18n-placeholder="email_placeholder">
+                        <button onclick="openSubscribe()" data-i18n="subscribe_btn">订阅</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 <span data-i18n="site_name">产品展示</span>. <span data-i18n="copyright_text">保留所有权利</span>. | <a href="#">隐私政策</a> | <a href="#">使用条款</a></p>
+            </div>
+        </div>
+    </footer>
+
+    </div><!-- End mainContent -->
+
+    <!-- Chat Widget -->
+    <div class="cs-widget" id="csWidget">
+        <div class="cs-panel" id="csPanel">
+            <div class="cs-panel-header">
+                <h4><i class="fas fa-headset"></i> 在线客服</h4>
+                <button class="cs-panel-close" id="csClose">&times;</button>
+            </div>
+            <div class="cs-messages" id="csMessages">
+                <div class="cs-msg bot">您好！我是智能客服助手，有什么可以帮您的吗？</div>
+            </div>
+            <div class="cs-quick-replies">
+                <button class="cs-qr-btn" onclick="sendCSMsg('产品咨询')">产品咨询</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('价格方案')">价格方案</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('技术支持')">技术支持</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('预约演示')">预约演示</button>
+            </div>
+        </div>
+        <button class="cs-toggle" id="csToggle" aria-label="在线客服">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+    (function() {
+        // Dark Mode
+        const darkToggle = document.getElementById('darkToggle');
+        const darkIcon = darkToggle.querySelector('i');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.classList.add('dark-mode');
+            darkIcon.className = 'fas fa-sun';
+        }
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            darkIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // i18n
+        const i18nData = {
+            zh: {
+                cat: '技术', title: '云原生架构下的微服务最佳实践',
+                author: '张明远', date: '2024-05-20', read_time: '阅读时间 8 分钟', views: '1,234 次阅读',
+                p1: '随着云计算技术的不断成熟，微服务架构已经成为现代应用开发的主流选择。Kubernetes 和 Docker 作为容器编排和容器化的事实标准，为微服务架构的落地提供了坚实的基础设施支持。然而，在实际项目中，如何设计出真正可扩展、高可用的微服务架构，仍然面临诸多挑战。',
+                h2_1: '1. 微服务架构的核心原则',
+                p2: '在设计微服务架构时，我们首先需要明确几个核心原则：单一职责、自治性、可观测性、容错机制和数据一致性。这些原则不是孤立的，而是相互关联、互相支撑的完整体系。',
+                quote: '"微服务的本质不是简单的服务拆分，而是通过业务边界的清晰划分，实现团队的自治和系统的弹性扩展。" —— Martin Fowler',
+                h3_1: '服务粒度的合理划分',
+                p3: '服务粒度过细会导致运维复杂度和网络开销激增；粒度过粗则无法体现微服务的灵活性优势。实践中，我们建议以业务领域为单位进行划分，遵循 Domain-Driven Design（DDD）的有界上下文原则。',
+                h2_2: '2. Kubernetes 上的部署架构',
+                p4: 'Kubernetes 提供了 Deployment、Service、Ingress、ConfigMap、Secret 等丰富的资源抽象，让我们可以以声明式的方式管理微服务应用。以下是我们在多个项目中验证过的部署架构：',
+                h2_3: '3. 服务间通信与治理',
+                p5: '在微服务架构中，服务间的通信方式至关重要。我们推荐采用 Service Mesh（如 Istio）来实现流量管理、负载均衡、熔断降级、链路追踪等能力，避免在业务代码中耦合这些基础设施能力。',
+                h3_2: 'API 网关的选型与实践',
+                p6: 'API 网关作为微服务架构的统一入口，承担着路由转发、认证授权、限流熔断、日志监控等多重职责。在实际项目中，我们根据不同的业务场景选择了合适的网关方案。',
+                h2_4: '4. 数据一致性保障',
+                p7: '微服务架构下，每个服务通常拥有独立的数据库，这带来了数据一致性的挑战。Saga 模式和事件溯源（Event Sourcing）是两种常用的解决方案。',
+                li_1: '编排式 Saga：由中心协调器控制整个事务流程',
+                li_2: '编排式 Saga：各服务通过事件驱动自主完成事务',
+                li_3: '事件溯源：通过事件日志重建系统状态，保证数据一致性',
+                li_4: 'CQRS：读写分离，分别优化查询和命令操作',
+                h2_5: '5. 可观测性建设',
+                p8: '可观测性（Observability）是微服务运维的基石。通过 Metrics（指标）、Logging（日志）和 Tracing（链路追踪）三大支柱，我们可以全面了解系统的运行状态。',
+                p9: '在实际项目中，我们推荐使用 Prometheus + Grafana 搭建监控体系，ELK 或 Loki 进行日志管理，Jaeger 或 Zipkin 实现分布式链路追踪。',
+                h2_6: '6. 总结与展望',
+                p10: '微服务架构不是银弹，它适用于具有复杂业务场景、需要快速迭代的大型系统。对于功能简单、用户量有限的系统，单体架构往往更为经济高效。关键在于根据业务发展的阶段和团队的实际情况，做出最合适的技术选型。',
+                share_title: '分享这篇文章', copy_link: '复制链接',
+                author_name: '张明远', author_bio: '资深架构师，十年以上后端开发经验，专注于云原生、微服务架构设计与实践。GitHub: @zhangmy',
+                related_title: '相关文章推荐',
+                related1: '大语言模型在企业级应用中的落地挑战', related1_date: '2024-05-15',
+                related2: 'React 18 与 Next.js 14 性能优化实战', related2_date: '2024-04-28',
+                footer_nav: '快速导航', footer_home: '首页', footer_about: '关于我们', footer_services: '服务详情', footer_blog: '博客',
+                footer_contact: '联系我们', footer_addr: '北京市朝阳区某某大厦',
+                footer_subscribe_title: '订阅资讯', footer_subscribe_desc: '获取最新产品动态',
+                subscribe_btn: '订阅', email_placeholder: '输入邮箱地址',
+                site_name: '产品展示', copyright_text: '保留所有权利',
+                footer_desc: '致力于为企业提供最优质的产品与服务，助力数字化转型。',
+            },
+            en: {
+                cat: 'Technology', title: 'Microservices Best Practices in Cloud‑Native Architecture',
+                author: 'Zhang Mingyuan', date: 'May 20, 2024', read_time: '8 min read', views: '1,234 views',
+                p1: 'As cloud computing technology continues to mature, microservices architecture has become the mainstream choice for modern application development. Kubernetes and Docker, as de facto standards for container orchestration and containerization, provide solid infrastructure support for implementing microservices architecture. However, in real projects, designing truly scalable and highly available microservices architecture still faces many challenges.',
+                h2_1: '1. Core Principles of Microservices Architecture',
+                p2: 'When designing microservices architecture, we first need to clarify several core principles: single responsibility, autonomy, observability, fault tolerance, and data consistency. These principles are not isolated but form a complete system that is interconnected and mutually supportive.',
+                quote: '"The essence of microservices is not simply splitting services, but achieving team autonomy and system elastic scaling through clear business boundary division." — Martin Fowler',
+                h3_1: 'Reasonable Service Granularity Division',
+                p3: 'Too fine-grained services lead to operational complexity and network overhead explosion; too coarse-grained fails to leverage the flexibility advantages of microservices. In practice, we recommend dividing by business domain units, following the bounded context principles of Domain-Driven Design (DDD).',
+                h2_2: '2. Deployment Architecture on Kubernetes',
+                p4: 'Kubernetes provides rich resource abstractions such as Deployment, Service, Ingress, ConfigMap, and Secret, allowing us to manage microservices applications declaratively. Here is the deployment architecture we validated across multiple projects:',
+                h2_3: '3. Inter‑Service Communication & Governance',
+                p5: 'In microservices architecture, inter-service communication methods are crucial. We recommend adopting Service Mesh (e.g., Istio) to implement traffic management, load balancing, circuit breaking, and distributed tracing, avoiding coupling these infrastructure capabilities in business code.',
+                h3_2: 'API Gateway Selection and Practice',
+                p6: 'As the unified entry point of microservices architecture, the API gateway takes on multiple responsibilities including routing, authentication & authorization, rate limiting, and log monitoring. In real projects, we choose appropriate gateway solutions based on different business scenarios.',
+                h2_4: '4. Data Consistency Guarantee',
+                p7: 'Under microservices architecture, each service typically has its own database, which brings data consistency challenges. Saga pattern and Event Sourcing are two commonly used solutions.',
+                li_1: 'Orchestration‑based Saga: controlled by a central coordinator for the entire transaction flow',
+                li_2: 'Choreography‑based Saga: services autonomously complete transactions through event‑driven mechanisms',
+                li_3: 'Event Sourcing: reconstruct system state through event logs to ensure data consistency',
+                li_4: 'CQRS: read‑write separation, optimizing query and command operations separately',
+                h2_5: '5. Observability Construction',
+                p8: 'Observability is the cornerstone of microservices operations. Through the three pillars of Metrics, Logging, and Tracing, we can gain comprehensive insight into system running status.',
+                p9: 'In real projects, we recommend using Prometheus + Grafana for monitoring, ELK or Loki for log management, and Jaeger or Zipkin for distributed tracing.',
+                h2_6: '6. Summary & Outlook',
+                p10: 'Microservices architecture is not a silver bullet; it suits large systems with complex business scenarios requiring rapid iteration. For systems with simple functionality and limited users, monolithic architecture is often more cost‑effective. The key lies in making the most appropriate technology choice based on the business development stage and team reality.',
+                share_title: 'Share This Article', copy_link: 'Copy Link',
+                author_name: 'Zhang Mingyuan', author_bio: 'Senior Architect, 10+ years of backend development experience, focused on cloud‑native and microservices architecture design. GitHub: @zhangmy',
+                related_title: 'Related Articles',
+                related1: 'Challenges of Deploying LLMs in Enterprise Applications', related1_date: 'May 15, 2024',
+                related2: 'React 18 & Next.js 14 Performance Optimization in Practice', related2_date: 'Apr 28, 2024',
+                footer_nav: 'Quick Links', footer_home: 'Home', footer_about: 'About Us', footer_services: 'Services', footer_blog: 'Blog',
+                footer_contact: 'Contact Us', footer_addr: 'Chaoyang District, Beijing',
+                footer_subscribe_title: 'Subscribe', footer_subscribe_desc: 'Get latest updates',
+                subscribe_btn: 'Subscribe', email_placeholder: 'Enter email',
+                site_name: 'Product Showcase', copyright_text: 'All Rights Reserved',
+                footer_desc: 'Committed to providing the best products and services for enterprises.',
+            }
+        };
+        let currentLang = localStorage.getItem('lang') || 'zh';
+        function applyLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中';
+            const data = i18nData[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (data[key]) el.textContent = data[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (data[key]) el.placeholder = data[key];
+            });
+        }
+        document.getElementById('langToggle').addEventListener('click', () => applyLang(currentLang === 'zh' ? 'en' : 'zh'));
+        applyLang(currentLang);
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.addEventListener('click', (e) => { if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) navLinks.classList.remove('active'); });
+
+        // Navbar Scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 60));
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => backToTop.classList.toggle('visible', window.scrollY > 600));
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Copy Link
+        window.copyLink = function() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('链接已复制到剪贴板');
+            });
+        };
+
+        // Cookie Banner
+        const cookieBanner = document.getElementById('cookieBanner');
+        const cookieConsent = localStorage.getItem('cookieConsent');
+        if (!cookieConsent) {
+            setTimeout(() => cookieBanner.classList.add('show'), 1000);
+        }
+        window.acceptCookies = function() {
+            localStorage.setItem('cookieConsent', 'accepted');
+            cookieBanner.classList.remove('show');
+        };
+        window.declineCookies = function() {
+            localStorage.setItem('cookieConsent', 'declined');
+            cookieBanner.classList.remove('show');
+        };
+
+        // Skeleton Screen
+        const skeletonScreen = document.getElementById('skeletonScreen');
+        const mainContent = document.getElementById('mainContent');
+        setTimeout(() => {
+            skeletonScreen.style.display = 'none';
+            mainContent.style.display = 'block';
+        }, 800);
+
+        // Page Transition
+        const ptOverlay = document.getElementById('pageTransition');
+        document.querySelectorAll('a:not([target]):not([href^="#"])').forEach(link => {
+            if (link.href && link.href.includes(window.location.hostname)) {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    e.preventDefault();
+                    ptOverlay.classList.add('active');
+                    setTimeout(() => { window.location.href = this.href; }, 400);
+                });
+            }
+        });
+        window.addEventListener('pageshow', () => { ptOverlay.classList.remove('active'); });
+
+        // Tilt Cards
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02,1.02,1.02)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+            });
+        });
+
+        // Enhanced Chat Widget
+        const csToggle = document.getElementById('csToggle');
+        const csPanel = document.getElementById('csPanel');
+        const csClose = document.getElementById('csClose');
+        const csMessages = document.getElementById('csMessages');
+        csToggle.addEventListener('click', () => csPanel.classList.toggle('open'));
+        csClose.addEventListener('click', () => csPanel.classList.remove('open'));
+        window.sendCSMsg = function(msg) {
+            csMessages.innerHTML += `<div class="cs-msg user">${msg}</div>`;
+            setTimeout(() => {
+                const responses = {
+                    '产品咨询': '感谢您对产品的关注！我们的产品专家将在 24 小时内与您联系，提供详细的产品介绍和演示。',
+                    '价格方案': '我们提供基础版、专业版和企业版三种套餐，价格根据功能模块和用户数定制。请留下联系方式，我们会发送详细的报价单。',
+                    '技术支持': '技术支持团队 7×24 小时在线，您可以通过工单系统或电话 400-123-4567 联系我们，平均响应时间 15 分钟。',
+                    '预约演示': '很高兴为您安排产品演示！请提供您的姓名、公司名称和方便的时间，我们的销售顾问会尽快与您确认。'
+                };
+                csMessages.innerHTML += `<div class="cs-msg bot">${responses[msg] || '感谢您的咨询，我们会尽快回复！'}</div>`;
+                csMessages.scrollTop = csMessages.scrollHeight;
+            }, 600);
+            csMessages.scrollTop = csMessages.scrollHeight;
+        };
+
+        // Search
+        window.openSearch = function() { document.getElementById('searchOverlay').classList.add('open'); document.getElementById('searchInput').focus(); };
+        window.closeSearch = function() { document.getElementById('searchOverlay').classList.remove('open'); document.getElementById('searchResults').innerHTML = ''; document.getElementById('searchInput').value = ''; };
+        document.getElementById('searchOverlay').addEventListener('click', function(e) { if (e.target === this) closeSearch(); });
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const q = this.value.trim().toLowerCase();
+            const results = document.getElementById('searchResults');
+            if (!q) { results.innerHTML = ''; return; }
+            const pages = [{title:'云原生架构下的微服务最佳实践',url:'blog-post.html',content:'微服务 云原生 Kubernetes Docker'}];
+            const filtered = pages.filter(p => p.title.includes(q) || p.content.includes(q));
+            results.innerHTML = filtered.length ? filtered.map(p => `<a href="${p.url}" class="search-result-item"><span class="highlight">${p.title}</span></a>`).join('') : '<div class="no-results">未找到相关内容</div>';
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+        // Subscribe
+        window.openSubscribe = function() { document.getElementById('subscribeModal').classList.add('open'); };
+        window.closeSubscribe = function() { document.getElementById('subscribeModal').classList.remove('open'); };
+        document.getElementById('subscribeModal').addEventListener('click', function(e) { if (e.target === this) closeSubscribe(); });
+        window.submitSubscribe = function() {
+            const email = document.getElementById('subscribeEmail').value.trim();
+            const msg = document.getElementById('subscribeMsg');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = 'var(--danger)'; msg.textContent = '请输入有效的邮箱地址'; return; }
+            msg.style.color = 'var(--success)'; msg.textContent = '🎉 订阅成功！感谢您的关注。';
+            setTimeout(closeSubscribe, 2000);
+        };
+
+        // Ripple effect
+        document.querySelectorAll('.cta-button, .icon-btn').forEach(btn => {
+            btn.classList.add('ripple');
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple-effect';
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务详情 | 专业服务解决方案</title>
+    <meta name="description" content="了解我们的核心服务、技术栈与服务流程">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1; --primary-dark: #4f46e5; --primary-light: #a5b4fc;
+            --secondary: #ec4899; --secondary-light: #f9a8d4; --accent: #06b6d4;
+            --light: #f8fafc; --dark: #0f172a; --dark-2: #1e293b;
+            --gray: #64748b; --gray-light: #94a3b8; --light-gray: #e2e8f0;
+            --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+            --border-radius: 16px; --border-radius-sm: 10px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow: 0 10px 25px -5px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 40px -8px rgba(0,0,0,0.12); --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.18);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body.dark-mode {
+            --light: #0f172a; --dark: #f1f5f9; --dark-2: #e2e8f0;
+            --gray: #94a3b8; --gray-light: #64748b; --light-gray: #334155;
+            background-color: #020617; color: #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7; color: var(--dark); background-color: var(--light);
+            transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--light); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gray); }
+        ::selection { background: rgba(99,102,241,0.25); color: var(--primary-dark); }
+        body.dark-mode ::selection { background: rgba(165,180,252,0.3); color: #c7d2fe; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Navbar */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background-color: rgba(255,255,255,0.85); backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(0,0,0,0.04); transition: var(--transition);
+        }
+        body.dark-mode header { background-color: rgba(15,23,42,0.9); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        header.scrolled { box-shadow: var(--shadow); background-color: rgba(255,255,255,0.95); }
+        body.dark-mode header.scrolled { background-color: rgba(15,23,42,0.95); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; transition: padding 0.3s ease; }
+        header.scrolled .navbar { padding: 10px 0; }
+        .logo { font-size: 26px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.95rem; transition: var(--transition-fast); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 2px; transition: width 0.3s ease; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        body.dark-mode .nav-links a { color: #e2e8f0; }
+        .nav-actions { display: flex; gap: 8px; align-items: center; }
+        .icon-btn {
+            background: none; border: 2px solid var(--light-gray); border-radius: 50%;
+            width: 38px; height: 38px; cursor: pointer; font-size: 0.95rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition); color: var(--dark);
+        }
+        .icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: scale(1.05); }
+        body.dark-mode .icon-btn { color: #e2e8f0; border-color: #334155; }
+        .lang-btn { width: auto; border-radius: 20px; padding: 0 12px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 24px; color: var(--dark); cursor: pointer; }
+        body.dark-mode .mobile-menu-btn { color: #e2e8f0; }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 80px 0; text-align: center;
+            background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 40%, #ecfeff 70%, #f0f9ff 100%);
+            position: relative; overflow: hidden;
+        }
+        body.dark-mode .page-hero { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+        .page-hero h1 { font-size: 3rem; font-weight: 900; margin-bottom: 16px; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: fadeInUp 0.8s ease; }
+        body.dark-mode .page-hero h1 { background: linear-gradient(135deg, #a5b4fc, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .page-hero p { font-size: 1.15rem; color: var(--gray); max-width: 600px; margin: 0 auto; animation: fadeInUp 0.8s ease 0.1s both; }
+        body.dark-mode .page-hero p { color: #94a3b8; }
+
+        /* SVG Wave Divider */
+        .wave-divider { position: relative; height: 80px; overflow: hidden; margin-top: -1px; }
+        .wave-divider svg { position: absolute; bottom: 0; width: 100%; height: 80px; }
+        .wave-divider.bottom svg { transform: rotate(180deg); }
+
+        /* Section */
+        .section { padding: 100px 0; }
+        .section-alt { background-color: rgba(99,102,241,0.02); }
+        body.dark-mode .section-alt { background-color: rgba(255,255,255,0.02); }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .badge { display: inline-block; background: rgba(99,102,241,0.1); color: var(--primary); padding: 6px 18px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+        .section-title h2 { font-size: 2.6rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
+        .section-title p { color: var(--gray); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+        body.dark-mode .section-title p { color: #94a3b8; }
+
+        /* Services Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: white; border-radius: var(--border-radius); padding: 40px 32px;
+            box-shadow: var(--shadow-sm); transition: var(--transition-slow);
+            position: relative; overflow: hidden; border: 1px solid transparent;
+            cursor: default; text-align: center;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0); transition: transform 0.4s ease; transform-origin: left;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover {
+            transform: translateY(-12px); box-shadow: var(--shadow-xl);
+            border-color: rgba(99,102,241,0.1);
+        }
+        .service-icon {
+            width: 70px; height: 70px; border-radius: 20px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(236,72,153,0.1));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: var(--primary); margin: 0 auto 24px;
+            transition: var(--transition);
+        }
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; transform: scale(1.08) rotate(5deg);
+        }
+        .service-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+        .service-card p { color: var(--gray); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+        .service-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .service-tag {
+            background: rgba(99,102,241,0.08); color: var(--primary); padding: 4px 10px;
+            border-radius: 50px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.3px;
+        }
+        body.dark-mode .service-card { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .service-card p { color: #94a3b8; }
+
+        /* Tech Stack */
+        .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px; }
+        .tech-item {
+            background: white; border-radius: var(--border-radius-sm); padding: 20px;
+            text-align: center; transition: var(--transition); border: 1px solid var(--light-gray);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .tech-item:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--primary); }
+        .tech-icon { font-size: 2rem; margin-bottom: 10px; color: var(--primary); }
+        .tech-name { font-weight: 600; font-size: 0.9rem; }
+        .tech-desc { color: var(--gray); font-size: 0.75rem; margin-top: 4px; }
+        body.dark-mode .tech-item { background: #1e293b; border-color: #334155; }
+        body.dark-mode .tech-desc { color: #94a3b8; }
+
+        /* Process Steps */
+        .process-container { max-width: 900px; margin: 0 auto; position: relative; }
+        .process-line {
+            position: absolute; left: 50%; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 3px; transform: translateX(-50%);
+        }
+        .process-step {
+            display: flex; align-items: center; margin-bottom: 60px; position: relative;
+        }
+        .process-step:nth-child(even) { flex-direction: row-reverse; }
+        .process-dot {
+            width: 24px; height: 24px; border-radius: 50%; background: white;
+            border: 4px solid var(--primary); position: absolute; left: 50%;
+            transform: translateX(-50%); z-index: 2; transition: var(--transition);
+        }
+        .process-step:hover .process-dot { border-color: var(--secondary); transform: translateX(-50%) scale(1.3); }
+        .process-content {
+            flex: 1; background: white; border-radius: var(--border-radius);
+            padding: 30px; box-shadow: var(--shadow); border: 1px solid transparent;
+            transition: var(--transition);
+        }
+        .process-step:hover .process-content { box-shadow: var(--shadow-xl); border-color: rgba(99,102,241,0.1); }
+        .process-step:nth-child(odd) .process-content { margin-left: 60px; }
+        .process-step:nth-child(even) .process-content { margin-right: 60px; }
+        .process-number {
+            display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1.1rem; margin-bottom: 12px;
+        }
+        .process-content h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+        .process-content p { color: var(--gray); font-size: 0.95rem; line-height: 1.7; }
+        body.dark-mode .process-content { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .process-content p { color: #94a3b8; }
+        body.dark-mode .process-dot { background: #1e293b; }
+
+        /* Comparison Table */
+        .comparison-table { overflow-x: auto; margin: 0 auto; max-width: 1000px; }
+        .comparison-table table {
+            width: 100%; border-collapse: collapse; border-spacing: 0;
+            box-shadow: var(--shadow-sm); border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 18px 20px; text-align: left; border-bottom: 1px solid var(--light-gray);
+        }
+        .comparison-table th { background: rgba(99,102,241,0.05); font-weight: 700; color: var(--dark); }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover { background: rgba(99,102,241,0.02); }
+        .comparison-table .feature { font-weight: 600; }
+        .comparison-table .check { color: var(--success); font-weight: 700; }
+        .comparison-table .partial { color: var(--warning); }
+        .comparison-table .cross { color: var(--gray-light); }
+        body.dark-mode .comparison-table th { background: rgba(99,102,241,0.1); color: #e2e8f0; }
+        body.dark-mode .comparison-table tr:hover { background: rgba(99,102,241,0.05); }
+        body.dark-mode .comparison-table td { border-color: #334155; }
+
+        /* Stats Banner */
+        .stats-banner {
+            padding: 60px 0; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+            color: white; position: relative; overflow: hidden;
+        }
+        .stats-banner::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; position: relative; z-index: 1; }
+        .stat-item { padding: 20px; }
+        .stat-number { font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, #a5b4fc, #f9a8d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; margin-bottom: 8px; }
+        .stat-label { font-size: 1rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0; text-align: center;
+            background: linear-gradient(135deg, #eef2ff 0%, #fae8ff 40%, #ecfeff 70%, #f0f9ff 100%);
+            position: relative; overflow: hidden;
+        }
+        body.dark-mode .cta-section { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+        .cta-section h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 16px; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        body.dark-mode .cta-section h2 { background: linear-gradient(135deg, #a5b4fc, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .cta-section p { color: var(--gray); max-width: 600px; margin: 0 auto 32px; font-size: 1.05rem; }
+        body.dark-mode .cta-section p { color: #94a3b8; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* Footer */
+        footer { background-color: #0f172a; color: #e2e8f0; padding: 70px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+        .footer-logo { font-size: 28px; font-weight: 800; color: white; margin-bottom: 18px; display: block; text-decoration: none; }
+        .footer-desc { color: #94a3b8; font-size: 0.95rem; max-width: 320px; }
+        .social-links { display: flex; gap: 12px; margin-top: 24px; }
+        .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; background-color: rgba(255,255,255,0.08); border-radius: 12px; color: #cbd5e1; text-decoration: none; transition: var(--transition); font-size: 1.1rem; }
+        .social-links a:hover { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; transform: translateY(-3px); }
+        .footer-links h4 { font-size: 1.1rem; margin-bottom: 22px; font-weight: 700; color: white; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: var(--transition-fast); font-size: 0.9rem; }
+        .footer-links a:hover { color: white; padding-left: 4px; }
+        .footer-subscribe { display: flex; gap: 8px; margin-top: 16px; }
+        .footer-subscribe input { flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: white; font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .footer-subscribe input::placeholder { color: #64748b; }
+        .footer-subscribe button { padding: 10px 16px; border-radius: 8px; border: none; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-weight: 600; cursor: pointer; transition: var(--transition-fast); white-space: nowrap; font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .footer-subscribe button:hover { box-shadow: 0 4px 12px rgba(99,102,241,0.4); }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08); color: #64748b; font-size: 0.85rem; }
+        .copyright a { color: #94a3b8; text-decoration: none; }
+        .copyright a:hover { color: white; }
+
+        /* Chat Widget */
+        .chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+        .chat-btn {
+            width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; font-size: 1.4rem; box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+            transition: var(--transition); position: relative;
+        }
+        .chat-btn:hover { transform: scale(1.08); }
+        .chat-btn .pulse { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--primary); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+        .chat-popup {
+            position: absolute; bottom: 70px; right: 0; width: 340px; background: white;
+            border-radius: var(--border-radius); box-shadow: var(--shadow-xl); overflow: hidden;
+            display: none; flex-direction: column; max-height: 450px;
+        }
+        .chat-popup.open { display: flex; animation: fadeInUp 0.3s ease; }
+        .chat-header { padding: 16px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header h4 { font-size: 0.95rem; font-weight: 600; }
+        .chat-close { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; }
+        .chat-body { padding: 16px; flex: 1; overflow-y: auto; max-height: 280px; display: flex; flex-direction: column; gap: 12px; }
+        .chat-msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; animation: fadeInUp 0.3s ease; }
+        .chat-msg.bot { background: #f1f5f9; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .chat-msg.user { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        body.dark-mode .chat-msg.bot { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .chat-popup { background: #0f172a; }
+        .chat-input-wrap { padding: 12px 16px; border-top: 1px solid var(--light-gray); display: flex; gap: 8px; }
+        .chat-input-wrap input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--light-gray); font-family: 'Inter', sans-serif; font-size: 0.85rem; }
+        .chat-input-wrap button { padding: 10px 16px; border-radius: 8px; border: none; background: var(--primary); color: white; cursor: pointer; font-size: 0.85rem; transition: var(--transition-fast); }
+        .chat-input-wrap button:hover { background: var(--primary-dark); }
+        body.dark-mode .chat-input-wrap { border-color: #334155; }
+        body.dark-mode .chat-input-wrap input { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 100px; width: 48px; height: 48px;
+            border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; border: none; cursor: pointer; font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.4); z-index: 999;
+            opacity: 0; visibility: hidden; transform: translateY(20px); transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(99,102,241,0.5); }
+
+        /* Subscribe Modal */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: white; border-radius: var(--border-radius); padding: 36px; max-width: 440px; width: 90%; text-align: center; position: relative; animation: fadeInUp 0.4s ease; }
+        body.dark-mode .modal-box { background: #1e293b; }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--gray); }
+        .modal-box h3 { font-size: 1.5rem; margin-bottom: 8px; }
+        .modal-box p { color: var(--gray); margin-bottom: 24px; font-size: 0.9rem; }
+        .modal-box .form-control { margin-bottom: 16px; }
+        .modal-box .cta-button { width: 100%; justify-content: center; }
+
+        /* Search Modal */
+        .search-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 3000; display: none; align-items: flex-start; justify-content: center; padding-top: 120px; backdrop-filter: blur(6px); }
+        .search-overlay.open { display: flex; }
+        .search-box { background: white; border-radius: var(--border-radius); padding: 24px; width: 90%; max-width: 600px; box-shadow: var(--shadow-xl); animation: fadeInUp 0.3s ease; }
+        body.dark-mode .search-box { background: #1e293b; }
+        .search-input-wrap { display: flex; gap: 12px; }
+        .search-input-wrap input { flex: 1; padding: 14px 18px; border-radius: 12px; border: 2px solid var(--light-gray); font-size: 1rem; font-family: 'Inter', sans-serif; transition: var(--transition-fast); }
+        .search-input-wrap input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
+        body.dark-mode .search-input-wrap input { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+        .search-results { margin-top: 16px; max-height: 300px; overflow-y: auto; }
+        .search-result-item { padding: 12px; border-radius: 8px; cursor: pointer; transition: var(--transition-fast); text-decoration: none; color: var(--dark); display: block; }
+        .search-result-item:hover { background: rgba(99,102,241,0.05); }
+        body.dark-mode .search-result-item { color: #e2e8f0; }
+        body.dark-mode .search-result-item:hover { background: rgba(99,102,241,0.1); }
+        .search-result-item .highlight { color: var(--primary); font-weight: 600; }
+        .no-results { text-align: center; color: var(--gray); padding: 20px; }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Ripple */
+        .ripple { position: relative; overflow: hidden; }
+        .ripple-effect { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.4); transform: scale(0); animation: rippleAnim 0.6s ease-out forwards; pointer-events: none; }
+        @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+        /* Skeleton */
+        .skeleton { background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
+        body.dark-mode .skeleton { background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%); background-size: 200% 100%; }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+        /* Cookie Banner */
+        .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,41,59,0.97); backdrop-filter: blur(12px); z-index: 5000; padding: 16px 0; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); border-top: 1px solid rgba(255,255,255,0.08); }
+        .cookie-banner.show { transform: translateY(0); }
+        .cookie-content { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+        .cookie-text { color: #cbd5e1; font-size: 0.9rem; flex: 1; min-width: 280px; }
+        .cookie-text a { color: #a5b4fc; text-decoration: underline; }
+        .cookie-buttons { display: flex; gap: 10px; flex-shrink: 0; }
+        .cookie-btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.85rem; transition: var(--transition-fast); font-family: 'Inter', sans-serif; }
+        .cookie-accept { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .cookie-accept:hover { box-shadow: 0 4px 15px rgba(99,102,241,0.4); }
+        .cookie-decline { background: rgba(255,255,255,0.1); color: #94a3b8; }
+        .cookie-decline:hover { background: rgba(255,255,255,0.18); color: #e2e8f0; }
+
+        /* Page Transition */
+        .page-transition { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, var(--primary), var(--secondary)); pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+        .page-transition.active { opacity: 1; }
+
+        /* Tilt */
+        .tilt-card { transition: transform 0.15s ease-out, box-shadow 0.3s ease; }
+
+        /* Floating Shapes */
+        .floating-shapes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .floating-shape { position: absolute; animation: floatShape 8s ease-in-out infinite; }
+        .shape-1 { top: 15%; left: 8%; width: 60px; animation-delay: 0s; }
+        .shape-2 { top: 60%; right: 10%; width: 80px; animation-delay: 2s; }
+        .shape-3 { bottom: 20%; left: 20%; width: 50px; animation-delay: 4s; }
+        .shape-4 { top: 30%; right: 25%; width: 70px; animation-delay: 6s; }
+        @keyframes floatShape { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-25px) rotate(8deg); } }
+
+        /* Enhanced Chat Widget */
+        .cs-widget { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+        .cs-toggle {
+            width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; font-size: 1.4rem; box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+            transition: var(--transition); display: flex; align-items: center; justify-content: center;
+        }
+        .cs-toggle:hover { transform: scale(1.08); }
+        .cs-panel {
+            position: absolute; bottom: 70px; right: 0; width: 340px; background: white;
+            border-radius: var(--border-radius); box-shadow: var(--shadow-xl); overflow: hidden;
+            display: none; flex-direction: column; max-height: 450px;
+        }
+        .cs-panel.open { display: flex; animation: fadeInUp 0.3s ease; }
+        .cs-panel-header {
+            padding: 16px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; display: flex; justify-content: space-between; align-items: center;
+        }
+        .cs-panel-header h4 { font-size: 0.95rem; font-weight: 600; margin: 0; }
+        .cs-panel-close { background: none; border: none; color: white; cursor: pointer; font-size: 1.1rem; }
+        .cs-messages { padding: 16px; flex: 1; overflow-y: auto; max-height: 280px; display: flex; flex-direction: column; gap: 12px; }
+        .cs-msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; line-height: 1.5; animation: fadeInUp 0.3s ease; }
+        .cs-msg.bot { background: #f1f5f9; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .cs-msg.user { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .cs-quick-replies { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--light-gray); }
+        .cs-qr-btn {
+            padding: 8px 12px; border-radius: 8px; border: 1px solid var(--light-gray); background: white;
+            font-size: 0.8rem; cursor: pointer; transition: var(--transition-fast); color: var(--dark);
+        }
+        .cs-qr-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+        body.dark-mode .cs-panel { background: #0f172a; }
+        body.dark-mode .cs-msg.bot { background: #1e293b; color: #e2e8f0; }
+        body.dark-mode .cs-qr-btn { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+        body.dark-mode .cs-qr-btn:hover { background: #2d3748; border-color: var(--primary); }
+
+        /* Button */
+        .cta-button {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; padding: 16px 36px; border-radius: 50px;
+            text-decoration: none; font-weight: 600; font-size: 1.05rem;
+            transition: var(--transition); border: none; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.3); position: relative; overflow: hidden;
+        }
+        .cta-button::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%); transition: transform 0.6s ease;
+        }
+        .cta-button:hover::after { transform: translateX(100%); }
+        .cta-button:hover { box-shadow: 0 8px 25px rgba(99,102,241,0.4); transform: translateY(-3px); }
+        .cta-button-outline {
+            background: transparent; color: var(--primary);
+            border: 2px solid var(--primary); box-shadow: none;
+        }
+        .cta-button-outline:hover { background: var(--primary); color: white; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .process-line { left: 30px; }
+            .process-step { flex-direction: row !important; }
+            .process-step:nth-child(odd) .process-content, .process-step:nth-child(even) .process-content { margin-left: 80px; margin-right: 0; }
+            .process-dot { left: 30px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background-color: rgba(255,255,255,0.98); backdrop-filter: blur(20px); flex-direction: column; padding: 24px; box-shadow: var(--shadow-lg); gap: 16px; border-bottom: 1px solid var(--light-gray); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .page-hero h1 { font-size: 2rem; }
+            .section-title h2 { font-size: 1.8rem; }
+            .section { padding: 70px 0; }
+            .services-grid { grid-template-columns: 1fr; }
+            .tech-grid { grid-template-columns: repeat(3, 1fr); }
+            .process-line { display: none; }
+            .process-dot { display: none; }
+            .process-step .process-content { margin: 0 0 30px 0 !important; }
+            .footer-content { grid-template-columns: 1fr; gap: 30px; }
+            .chat-popup { width: 300px; right: -10px; }
+            .back-to-top { right: 90px; }
+        }
+        @media (max-width: 480px) {
+            .tech-grid { grid-template-columns: repeat(2, 1fr); }
+            .chat-popup { width: 280px; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="container">
+            <div class="cookie-content">
+                <div class="cookie-text">本网站使用 Cookie 以提升您的浏览体验、分析网站流量并提供个性化内容。继续使用即表示您同意我们的 <a href="#">隐私政策</a>。</div>
+                <div class="cookie-buttons">
+                    <button class="cookie-btn cookie-decline" onclick="declineCookies()">拒绝</button>
+                    <button class="cookie-btn cookie-accept" onclick="acceptCookies()">接受全部</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <div class="search-input-wrap">
+                <input type="text" id="searchInput" placeholder="搜索页面内容..." autofocus>
+                <button class="icon-btn" onclick="closeSearch()" aria-label="关闭"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Subscribe Modal -->
+    <div class="modal-overlay" id="subscribeModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeSubscribe()"><i class="fas fa-times"></i></button>
+            <div style="font-size:3rem;margin-bottom:12px;">📬</div>
+            <h3>订阅我们的资讯</h3>
+            <p>获取最新产品动态和行业洞察，每周一封精选邮件</p>
+            <input type="email" class="form-control" id="subscribeEmail" placeholder="请输入您的邮箱" style="padding:14px;border-radius:10px;border:2px solid var(--light-gray);width:100%;font-family:'Inter',sans-serif;">
+            <button class="cta-button" onclick="submitSubscribe()" style="margin-top:12px;width:100%;justify-content:center;">立即订阅</button>
+            <div id="subscribeMsg" style="margin-top:12px;font-size:0.85rem;"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="page-transition" id="pageTransition"></div>
+    <div id="skeletonScreen">
+        <div class="skeleton" style="padding:80px 0;text-align:center;">
+            <div class="skeleton" style="height:50px;width:60%;margin:0 auto 24px;border-radius:12px;"></div>
+            <div class="skeleton" style="height:18px;width:40%;margin:0 auto;"></div>
+        </div>
+    </div>
+    <div id="mainContent" style="display:none;">
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">产品展示</a>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">首页</a>
+                    <a href="about.html">关于我们</a>
+                    <a href="services.html" class="active">服务详情</a>
+                    <a href="blog.html">博客</a>
+                    <a href="index.html#contact">联系我们</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="icon-btn" onclick="openSearch()" aria-label="搜索" title="搜索"><i class="fas fa-search"></i></button>
+                    <button class="icon-btn lang-btn" id="langToggle" title="Switch to English">EN</button>
+                    <button class="icon-btn" id="darkToggle" title="切换暗色模式" aria-label="切换暗色模式"><i class="fas fa-moon"></i></button>
+                    <button class="mobile-menu-btn" id="menuBtn" aria-label="菜单"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="floating-shapes">
+            <svg class="floating-shape shape-1" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="28" fill="var(--primary)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-2" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="70" height="70" rx="16" fill="var(--secondary)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-3" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><polygon points="25,3 47,47 3,47" fill="var(--accent)" opacity="0.3"/></svg>
+            <svg class="floating-shape shape-4" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="50" height="50" rx="10" fill="var(--warning)" opacity="0.3" transform="rotate(45 35 35)"/></svg>
+        </div>
+        <div class="container">
+            <h1 data-i18n="services_hero_title">服务详情</h1>
+            <p data-i18n="services_hero_desc">从咨询到交付，我们提供端到端的全栈数字化解决方案</p>
+        </div>
+    </section>
+
+    <!-- SVG Wave -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path d="M0,40 C240,100 480,0 720,40 C960,80 1200,0 1440,60 L1440,0 L0,0 Z" fill="var(--light, #f8fafc)"/>
+        </svg>
+    </div>
+
+    <!-- Services -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge" data-i18n="services_badge">核心服务</span>
+                <h2 data-i18n="services_title">我们提供的服务</h2>
+                <p data-i18n="services_desc">针对不同业务场景的定制化解决方案</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon">🚀</div>
+                    <h3 data-i18n="service1_title">SaaS 平台开发</h3>
+                    <p data-i18n="service1_desc">基于云原生架构的 SaaS 平台定制开发，支持多租户、弹性伸缩、高可用部署。</p>
+                    <div class="service-tags"><span class="service-tag" data-i18n="tag_cloud">云原生</span><span class="service-tag" data-i18n="tag_micro">微服务</span><span class="service-tag" data-i18n="tag_saas">SaaS</span></div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🤖</div>
+                    <h3 data-i18n="service2_title">AI 智能分析</h3>
+                    <p data-i18n="service2_desc">集成机器学习模型，提供数据预测、智能推荐、异常检测等 AI 能力。</p>
+                    <div class="service-tags"><span class="service-tag" data-i18n="tag_ai">AI</span><span class="service-tag" data-i18n="tag_ml">机器学习</span><span class="service-tag" data-i18n="tag_bigdata">大数据</span></div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🔐</div>
+                    <h3 data-i18n="service3_title">安全合规咨询</h3>
+                    <p data-i18n="service3_desc">提供等保 2.0、GDPR、ISO 27001 等安全合规咨询与实施服务。</p>
+                    <div class="service-tags"><span class="service-tag" data-i18n="tag_security">安全</span><span class="service-tag" data-i18n="tag_compliance">合规</span><span class="service-tag" data-i18n="tag_audit">审计</span></div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">📊</div>
+                    <h3 data-i18n="service4_title">数据中台建设</h3>
+                    <p data-i18n="service4_desc">构建统一数据中台，打通数据孤岛，实现数据资产化与智能化运营。</p>
+                    <div class="service-tags"><span class="service-tag" data-i18n="tag_data">数据中台</span><span class="service-tag" data-i18n="tag_bi">BI</span><span class="service-tag" data-i18n="tag_etl">ETL</span></div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">🔄</div>
+                    <h3 data-i18n="service5_title">系统集成与迁移</h3>
+                    <p data-i18n="service5_desc">新旧系统平滑迁移，第三方系统无缝集成，保障业务连续性。</p>
+                    <div class="service-tags"><span class="service-tag" data-i18n="tag_integration">集成</span><span class="service-tag" data-i18n="tag_migration">迁移</span><span class="service-tag" data-i18n="tag_api">API</span></div>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-icon">📱</div>
+                    <h3 data-i18n="service6_title">移动端与小程序</h3>
+                    <p data-i18n="service6_desc">跨平台移动应用、微信/支付宝小程序开发，提供原生体验。</p>
+                    <div class="service-tags"><span class="service-tag" data-i18n="tag_mobile">移动端</span><span class="service-tag" data-i18n="tag_mini">小程序</span><span class="service-tag" data-i18n="tag_hybrid">跨平台</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge" data-i18n="tech_badge">技术栈</span>
+                <h2 data-i18n="tech_title">我们使用的技术</h2>
+                <p data-i18n="tech_desc">前沿技术栈确保项目高质量交付</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item reveal"><div class="tech-icon">⚛️</div><div class="tech-name" data-i18n="tech_react">React</div><div class="tech-desc" data-i18n="tech_react_desc">前端框架</div></div>
+                <div class="tech-item reveal"><div class="tech-icon">🚀</div><div class="tech-name" data-i18n="tech_node">Node.js</div><div class="tech-desc" data-i18n="tech_node_desc">后端运行时</div></div>
+                <div class="tech-item reveal"><div class="tech-icon">🐍</div><div class="tech-name" data-i18n="tech_python">Python</div><div class="tech-desc" data-i18n="tech_python_desc">AI/数据分析</div></div>
+                <div class="tech-item reveal"><div class="tech-icon">☁️</div><div class="tech-name" data-i18n="tech_aws">AWS</div><div class="tech-desc" data-i18n="tech_aws_desc">云服务商</div></div>
+                <div class="tech-item reveal"><div class="tech-icon">🐳</div><div class="tech-name" data-i18n="tech_docker">Docker</div><div class="tech-desc" data-i18n="tech_docker_desc">容器化</div></div>
+                <div class="tech-item reveal"><div class="tech-icon">🗄️</div><div class="tech-name" data-i18n="tech_postgres">PostgreSQL</div><div class="tech-desc" data-i18n="tech_postgres_desc">关系数据库</div></div>
+                <div class="tech-item reveal"><div class="tech-icon">⚡</div><div class="tech-name" data-i18n="tech_redis">Redis</div><div class="tech-desc" data-i18n="tech_redis_desc">缓存/消息队列</div></div>
+                <div class="tech-item reveal"><div class="tech-icon">🔧</div><div class="tech-name" data-i18n="tech_kubernetes">Kubernetes</div><div class="tech-desc" data-i18n="tech_kubernetes_desc">容器编排</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Steps -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge" data-i18n="process_badge">服务流程</span>
+                <h2 data-i18n="process_title">我们的工作流程</h2>
+                <p data-i18n="process_desc">从需求分析到上线运维的标准化流程</p>
+            </div>
+            <div class="process-container">
+                <div class="process-line"></div>
+                <div class="process-step reveal">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">1</div>
+                        <h3 data-i18n="step1_title">需求调研与分析</h3>
+                        <p data-i18n="step1_desc">深入沟通业务场景，梳理需求清单，输出产品需求文档（PRD）与原型设计。</p>
+                    </div>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">2</div>
+                        <h3 data-i18n="step2_title">技术方案设计</h3>
+                        <p data-i18n="step2_desc">架构师团队设计技术方案，包括系统架构、数据库设计、接口规范等。</p>
+                    </div>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">3</div>
+                        <h3 data-i18n="step3_title">敏捷开发与测试</h3>
+                        <p data-i18n="step3_desc">采用 Scrum 敏捷开发，每两周一个迭代，持续集成与自动化测试保障质量。</p>
+                    </div>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">4</div>
+                        <h3 data-i18n="step4_title">部署与上线</h3>
+                        <p data-i18n="step4_desc">灰度发布，监控告警配置，性能压测，确保系统平稳上线。</p>
+                    </div>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-dot"></div>
+                    <div class="process-content">
+                        <div class="process-number">5</div>
+                        <h3 data-i18n="step5_title">运维与优化</h3>
+                        <p data-i18n="step5_desc">7×24 小时监控，定期性能优化，安全漏洞扫描，持续迭代升级。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="badge" data-i18n="compare_badge">服务对比</span>
+                <h2 data-i18n="compare_title">服务套餐对比</h2>
+                <p data-i18n="compare_desc">根据需求选择最适合的服务套餐</p>
+            </div>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="compare_feature">功能/服务</th>
+                            <th data-i18n="compare_basic">基础版</th>
+                            <th data-i18n="compare_pro">专业版</th>
+                            <th data-i18n="compare_enterprise">企业版</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="feature" data-i18n="feature_dev">定制开发</td><td class="partial">部分</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td class="feature" data-i18n="feature_support">技术支持</td><td class="partial">工作日</td><td class="check">7×24</td><td class="check">专属经理</td></tr>
+                        <tr><td class="feature" data-i18n="feature_security">安全审计</td><td class="cross">-</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td class="feature" data-i18n="feature_sla">SLA 保障</td><td>99.5%</td><td>99.9%</td><td>99.99%</td></tr>
+                        <tr><td class="feature" data-i18n="feature_training">培训服务</td><td class="cross">-</td><td class="check">✓</td><td class="check">✓</td></tr>
+                        <tr><td class="feature" data-i18n="feature_api">API 访问</td><td class="cross">-</td><td class="check">✓</td><td class="check">✓</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-banner">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-number"><span class="countup" data-target="200">0</span>+</div><div class="stat-label" data-i18n="stat_projects">交付项目</div></div>
+                <div class="stat-item"><div class="stat-number"><span class="countup" data-target="99">0</span>.<span class="countup" data-target="8">0</span>%</div><div class="stat-label" data-i18n="stat_satisfaction">客户满意度</div></div>
+                <div class="stat-item"><div class="stat-number"><span class="countup" data-target="50">0</span>+</div><div class="stat-label" data-i18n="stat_engineers">技术专家</div></div>
+                <div class="stat-item"><div class="stat-number"><span class="countup" data-target="24">0</span>/7</div><div class="stat-label" data-i18n="stat_support">技术支持</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 data-i18n="cta_title">准备好开始您的项目了吗？</h2>
+            <p data-i18n="cta_desc">我们的专家团队将为您提供免费咨询，制定最适合您的解决方案。</p>
+            <div class="cta-buttons">
+                <a href="index.html#contact" class="cta-button"><i class="fas fa-calendar-check"></i> <span data-i18n="cta_consult">预约咨询</span></a>
+                <a href="tel:4001234567" class="cta-button cta-button-outline"><i class="fas fa-phone"></i> <span data-i18n="cta_call">400-123-4567</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="index.html" class="footer-logo">产品展示</a>
+                    <p class="footer-desc" data-i18n="footer_desc">致力于为企业提供最优质的产品与服务，助力数字化转型。</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_nav">快速导航</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="footer_home">首页</a></li>
+                        <li><a href="about.html" data-i18n="footer_about">关于我们</a></li>
+                        <li><a href="services.html" data-i18n="footer_services">服务详情</a></li>
+                        <li><a href="blog.html" data-i18n="footer_blog">博客</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_contact">联系我们</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer_addr">北京市朝阳区某某大厦</span></li>
+                        <li><i class="fas fa-phone"></i> 400-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> contact@example.com</li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-i18n="footer_subscribe_title">订阅资讯</h4>
+                    <p style="color:#94a3b8;font-size:0.85rem;margin-bottom:8px;" data-i18n="footer_subscribe_desc">获取最新产品动态</p>
+                    <div class="footer-subscribe">
+                        <input type="email" id="footerEmail" placeholder="输入邮箱地址" data-i18n-placeholder="email_placeholder">
+                        <button onclick="openSubscribe()" data-i18n="subscribe_btn">订阅</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 <span data-i18n="site_name">产品展示</span>. <span data-i18n="copyright_text">保留所有权利</span>. | <a href="#">隐私政策</a> | <a href="#">使用条款</a></p>
+            </div>
+        </div>
+    </footer>
+
+    </div><!-- End mainContent -->
+
+    <!-- Chat Widget -->
+    <div class="cs-widget" id="csWidget">
+        <div class="cs-panel" id="csPanel">
+            <div class="cs-panel-header">
+                <h4><i class="fas fa-headset"></i> 在线客服</h4>
+                <button class="cs-panel-close" id="csClose">&times;</button>
+            </div>
+            <div class="cs-messages" id="csMessages">
+                <div class="cs-msg bot">您好！我是智能客服助手，有什么可以帮您的吗？</div>
+            </div>
+            <div class="cs-quick-replies">
+                <button class="cs-qr-btn" onclick="sendCSMsg('产品咨询')">产品咨询</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('价格方案')">价格方案</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('技术支持')">技术支持</button>
+                <button class="cs-qr-btn" onclick="sendCSMsg('预约演示')">预约演示</button>
+            </div>
+        </div>
+        <button class="cs-toggle" id="csToggle" aria-label="在线客服">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+    (function() {
+        // Dark Mode
+        const darkToggle = document.getElementById('darkToggle');
+        const darkIcon = darkToggle.querySelector('i');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.body.classList.add('dark-mode');
+            darkIcon.className = 'fas fa-sun';
+        }
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            darkIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // i18n
+        const i18nData = {
+            zh: {
+                services_hero_title: '服务详情', services_hero_desc: '从咨询到交付，我们提供端到端的全栈数字化解决方案',
+                services_badge: '核心服务', services_title: '我们提供的服务', services_desc: '针对不同业务场景的定制化解决方案',
+                service1_title: 'SaaS 平台开发', service1_desc: '基于云原生架构的 SaaS 平台定制开发，支持多租户、弹性伸缩、高可用部署。',
+                service2_title: 'AI 智能分析', service2_desc: '集成机器学习模型，提供数据预测、智能推荐、异常检测等 AI 能力。',
+                service3_title: '安全合规咨询', service3_desc: '提供等保 2.0、GDPR、ISO 27001 等安全合规咨询与实施服务。',
+                service4_title: '数据中台建设', service4_desc: '构建统一数据中台，打通数据孤岛，实现数据资产化与智能化运营。',
+                service5_title: '系统集成与迁移', service5_desc: '新旧系统平滑迁移，第三方系统无缝集成，保障业务连续性。',
+                service6_title: '移动端与小程序', service6_desc: '跨平台移动应用、微信/支付宝小程序开发，提供原生体验。',
+                tag_cloud: '云原生', tag_micro: '微服务', tag_saas: 'SaaS', tag_ai: 'AI', tag_ml: '机器学习', tag_bigdata: '大数据',
+                tag_security: '安全', tag_compliance: '合规', tag_audit: '审计', tag_data: '数据中台', tag_bi: 'BI', tag_etl: 'ETL',
+                tag_integration: '集成', tag_migration: '迁移', tag_api: 'API', tag_mobile: '移动端', tag_mini: '小程序', tag_hybrid: '跨平台',
+                tech_badge: '技术栈', tech_title: '我们使用的技术', tech_desc: '前沿技术栈确保项目高质量交付',
+                tech_react: 'React', tech_react_desc: '前端框架', tech_node: 'Node.js', tech_node_desc: '后端运行时',
+                tech_python: 'Python', tech_python_desc: 'AI/数据分析', tech_aws: 'AWS', tech_aws_desc: '云服务商',
+                tech_docker: 'Docker', tech_docker_desc: '容器化', tech_postgres: 'PostgreSQL', tech_postgres_desc: '关系数据库',
+                tech_redis: 'Redis', tech_redis_desc: '缓存/消息队列', tech_kubernetes: 'Kubernetes', tech_kubernetes_desc: '容器编排',
+                process_badge: '服务流程', process_title: '我们的工作流程', process_desc: '从需求分析到上线运维的标准化流程',
+                step1_title: '需求调研与分析', step1_desc: '深入沟通业务场景，梳理需求清单，输出产品需求文档（PRD）与原型设计。',
+                step2_title: '技术方案设计', step2_desc: '架构师团队设计技术方案，包括系统架构、数据库设计、接口规范等。',
+                step3_title: '敏捷开发与测试', step3_desc: '采用 Scrum 敏捷开发，每两周一个迭代，持续集成与自动化测试保障质量。',
+                step4_title: '部署与上线', step4_desc: '灰度发布，监控告警配置，性能压测，确保系统平稳上线。',
+                step5_title: '运维与优化', step5_desc: '7×24 小时监控，定期性能优化，安全漏洞扫描，持续迭代升级。',
+                compare_badge: '服务对比', compare_title: '服务套餐对比', compare_desc: '根据需求选择最适合的服务套餐',
+                compare_feature: '功能/服务', compare_basic: '基础版', compare_pro: '专业版', compare_enterprise: '企业版',
+                feature_dev: '定制开发', feature_support: '技术支持', feature_security: '安全审计', feature_sla: 'SLA 保障',
+                feature_training: '培训服务', feature_api: 'API 访问',
+                stat_projects: '交付项目', stat_satisfaction: '客户满意度', stat_engineers: '技术专家', stat_support: '技术支持',
+                cta_title: '准备好开始您的项目了吗？', cta_desc: '我们的专家团队将为您提供免费咨询，制定最适合您的解决方案。',
+                cta_consult: '预约咨询', cta_call: '400-123-4567',
+                footer_nav: '快速导航', footer_home: '首页', footer_about: '关于我们', footer_services: '服务详情', footer_blog: '博客',
+                footer_contact: '联系我们', footer_addr: '北京市朝阳区某某大厦',
+                footer_subscribe_title: '订阅资讯', footer_subscribe_desc: '获取最新产品动态',
+                subscribe_btn: '订阅', email_placeholder: '输入邮箱地址',
+                site_name: '产品展示', copyright_text: '保留所有权利',
+                footer_desc: '致力于为企业提供最优质的产品与服务，助力数字化转型。',
+            },
+            en: {
+                services_hero_title: 'Services', services_hero_desc: 'End-to-end full‑stack digital solutions from consulting to delivery',
+                services_badge: 'Core Services', services_title: 'Our Services', services_desc: 'Customized solutions for different business scenarios',
+                service1_title: 'SaaS Platform Development', service1_desc: 'Cloud‑native SaaS platform custom development with multi‑tenant, elastic scaling, high availability.',
+                service2_title: 'AI Intelligent Analysis', service2_desc: 'Integrated machine learning models for data prediction, smart recommendations, anomaly detection.',
+                service3_title: 'Security & Compliance Consulting', service3_desc: 'Security compliance consulting and implementation for standards like Level 2.0, GDPR, ISO 27001.',
+                service4_title: 'Data Middle‑Platform Construction', service4_desc: 'Build unified data middle‑platform, break data silos, enable data assetization and intelligent operations.',
+                service5_title: 'System Integration & Migration', service5_desc: 'Smooth migration of legacy systems, seamless third‑party integration, ensure business continuity.',
+                service6_title: 'Mobile & Mini‑Programs', service6_desc: 'Cross‑platform mobile apps, WeChat/Alipay mini‑programs with native experience.',
+                tag_cloud: 'Cloud‑Native', tag_micro: 'Micro‑Services', tag_saas: 'SaaS', tag_ai: 'AI', tag_ml: 'Machine Learning', tag_bigdata: 'Big Data',
+                tag_security: 'Security', tag_compliance: 'Compliance', tag_audit: 'Audit', tag_data: 'Data Platform', tag_bi: 'BI', tag_etl: 'ETL',
+                tag_integration: 'Integration', tag_migration: 'Migration', tag_api: 'API', tag_mobile: 'Mobile', tag_mini: 'Mini‑Program', tag_hybrid: 'Cross‑Platform',
+                tech_badge: 'Tech Stack', tech_title: 'Technologies We Use', tech_desc: 'Cutting‑edge tech stack ensures high‑quality project delivery',
+                tech_react: 'React', tech_react_desc: 'Frontend Framework', tech_node: 'Node.js', tech_node_desc: 'Backend Runtime',
+                tech_python: 'Python', tech_python_desc: 'AI/Data Analysis', tech_aws: 'AWS', tech_aws_desc: 'Cloud Provider',
+                tech_docker: 'Docker', tech_docker_desc: 'Containerization', tech_postgres: 'PostgreSQL', tech_postgres_desc: 'Relational DB',
+                tech_redis: 'Redis', tech_redis_desc: 'Cache/Messaging', tech_kubernetes: 'Kubernetes', tech_kubernetes_desc: 'Container Orchestration',
+                process_badge: 'Process', process_title: 'Our Workflow', process_desc: 'Standardized process from requirements analysis to operation',
+                step1_title: 'Requirements Research & Analysis', step1_desc: 'In‑depth communication of business scenarios, requirement list sorting, PRD and prototype design.',
+                step2_title: 'Technical Solution Design', step2_desc: 'Architect team designs technical solution including system architecture, database design, API specs.',
+                step3_title: 'Agile Development & Testing', step3_desc: 'Scrum agile development, two‑week iterations, CI/CD and automated testing ensure quality.',
+                step4_title: 'Deployment & Launch', step4_desc: 'Canary release, monitoring & alerting configuration, performance stress testing.',
+                step5_title: 'Operation & Optimization', step5_desc: '7×24 monitoring, regular performance optimization, security vulnerability scanning, continuous iteration.',
+                compare_badge: 'Service Comparison', compare_title: 'Service Package Comparison', compare_desc: 'Choose the most suitable service package for your needs',
+                compare_feature: 'Feature/Service', compare_basic: 'Basic', compare_pro: 'Professional', compare_enterprise: 'Enterprise',
+                feature_dev: 'Custom Development', feature_support: 'Technical Support', feature_security: 'Security Audit', feature_sla: 'SLA Guarantee',
+                feature_training: 'Training Service', feature_api: 'API Access',
+                stat_projects: 'Projects Delivered', stat_satisfaction: 'Client Satisfaction', stat_engineers: 'Tech Experts', stat_support: 'Support',
+                cta_title: 'Ready to Start Your Project?', cta_desc: 'Our expert team provides free consultation to tailor the best solution for you.',
+                cta_consult: 'Book Consultation', cta_call: '400‑123‑4567',
+                footer_nav: 'Quick Links', footer_home: 'Home', footer_about: 'About Us', footer_services: 'Services', footer_blog: 'Blog',
+                footer_contact: 'Contact Us', footer_addr: 'Chaoyang District, Beijing',
+                footer_subscribe_title: 'Subscribe', footer_subscribe_desc: 'Get latest updates',
+                subscribe_btn: 'Subscribe', email_placeholder: 'Enter email',
+                site_name: 'Product Showcase', copyright_text: 'All Rights Reserved',
+                footer_desc: 'Committed to providing the best products and services for enterprises.',
+            }
+        };
+        let currentLang = localStorage.getItem('lang') || 'zh';
+        function applyLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中';
+            const data = i18nData[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (data[key]) el.textContent = data[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (data[key]) el.placeholder = data[key];
+            });
+        }
+        document.getElementById('langToggle').addEventListener('click', () => applyLang(currentLang === 'zh' ? 'en' : 'zh'));
+        applyLang(currentLang);
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.addEventListener('click', (e) => { if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) navLinks.classList.remove('active'); });
+
+        // Navbar Scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 60));
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => backToTop.classList.toggle('visible', window.scrollY > 600));
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Count Up
+        document.querySelectorAll('.countup').forEach(el => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(el.dataset.target);
+                        let current = 0;
+                        const step = target / 120;
+                        const update = () => { current += step; if (current >= target) { el.textContent = target; return; } el.textContent = Math.floor(current); requestAnimationFrame(update); };
+                        update();
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.3 });
+            observer.observe(el);
+        });
+
+        // Chat - Enhanced
+        const csToggle = document.getElementById('csToggle');
+        const csPanel = document.getElementById('csPanel');
+        const csClose = document.getElementById('csClose');
+        csToggle.addEventListener('click', () => csPanel.classList.toggle('open'));
+        csClose.addEventListener('click', () => csPanel.classList.remove('open'));
+        window.sendCSMsg = function(msg) {
+            const csMessages = document.getElementById('csMessages');
+            csMessages.innerHTML += `<div class="cs-msg user">${msg}</div>`;
+            const responses = {
+                '产品咨询': '我们的核心产品包括 SaaS 平台、AI 智能分析和安全合规解决方案。想了解哪方面的详情呢？',
+                '价格方案': '我们提供灵活的定价方案，从基础版到企业版，满足不同规模企业的需求。基础版每月 299 元起。',
+                '技术支持': '我们提供 7x24 小时技术支持，响应时间不超过 30 分钟。您可以直接拨打 400-888-8888。',
+                '预约演示': '好的！请留下您的联系方式，我们的顾问会在 2 小时内与您联系安排演示。'
+            };
+            setTimeout(() => {
+                const resp = responses[msg] || '感谢您的咨询，我会尽快为您解答！';
+                csMessages.innerHTML += `<div class="cs-msg bot">${resp}</div>`;
+                csMessages.scrollTop = csMessages.scrollHeight;
+            }, 400);
+            csMessages.scrollTop = csMessages.scrollHeight;
+        };
+
+        // Search
+        window.openSearch = function() { document.getElementById('searchOverlay').classList.add('open'); document.getElementById('searchInput').focus(); };
+        window.closeSearch = function() { document.getElementById('searchOverlay').classList.remove('open'); document.getElementById('searchResults').innerHTML = ''; document.getElementById('searchInput').value = ''; };
+        document.getElementById('searchOverlay').addEventListener('click', function(e) { if (e.target === this) closeSearch(); });
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const q = this.value.trim().toLowerCase();
+            const results = document.getElementById('searchResults');
+            if (!q) { results.innerHTML = ''; return; }
+            const pages = [{title:'服务详情',url:'services.html',content:'SaaS 平台开发 AI 智能分析 安全合规咨询'}];
+            const filtered = pages.filter(p => p.title.includes(q) || p.content.includes(q));
+            results.innerHTML = filtered.length ? filtered.map(p => `<a href="${p.url}" class="search-result-item"><span class="highlight">${p.title}</span></a>`).join('') : '<div class="no-results">未找到相关内容</div>';
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+        // Subscribe
+        window.openSubscribe = function() { document.getElementById('subscribeModal').classList.add('open'); };
+        window.closeSubscribe = function() { document.getElementById('subscribeModal').classList.remove('open'); };
+        document.getElementById('subscribeModal').addEventListener('click', function(e) { if (e.target === this) closeSubscribe(); });
+        window.submitSubscribe = function() {
+            const email = document.getElementById('subscribeEmail').value.trim();
+            const msg = document.getElementById('subscribeMsg');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.style.color = 'var(--danger)'; msg.textContent = '请输入有效的邮箱地址'; return; }
+            msg.style.color = 'var(--success)'; msg.textContent = '🎉 订阅成功！感谢您的关注。';
+            setTimeout(closeSubscribe, 2000);
+        };
+
+        // Ripple effect on buttons
+        document.querySelectorAll('.cta-button, .icon-btn').forEach(btn => {
+            btn.classList.add('ripple');
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple-effect';
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Cookie Consent
+        const cookieBanner = document.getElementById('cookieBanner');
+        window.acceptCookies = function() { localStorage.setItem('cookiesAccepted', 'true'); cookieBanner.classList.remove('show'); };
+        window.declineCookies = function() { localStorage.setItem('cookiesAccepted', 'false'); cookieBanner.classList.remove('show'); };
+        if (!localStorage.getItem('cookiesAccepted')) { setTimeout(() => cookieBanner.classList.add('show'), 500); }
+
+        // Skeleton & Main Content
+        setTimeout(() => {
+            document.getElementById('skeletonScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.body.style.opacity = '1';
+        }, 500);
+
+        // Card Tilt
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateZ(5px)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(800px) rotateY(0) rotateX(0) translateZ(0)'; });
+        });
+
+        // Page transition
+        const ptOverlay = document.getElementById('pageTransition');
+        document.querySelectorAll('a:not([target]):not([href^="#"]):not([onclick])').forEach(link => {
+            if (link.href && link.href.includes(window.location.hostname) && link.href.endsWith('.html')) {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    e.preventDefault();
+                    ptOverlay.classList.add('active');
+                    setTimeout(() => { window.location.href = this.href; }, 400);
+                });
+            }
+        });
+        window.addEventListener('pageshow', () => { ptOverlay.classList.remove('active'); });
+        document.body.style.opacity = '1';
+    })();
+    </script>
+</body>
+</html>
